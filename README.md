@@ -1,6 +1,6 @@
-# 量潮课程研发工具箱
+# 量潮课程研发标准库
 
-课程领域的共通代码工具箱：封装领域模型、API 客户端等公共代码，供各应用与工具复用，提高系统一致性。领域模型的单一事实源是 qtcloud-course 服务端（Course → Lesson → Scene + Criterion）。
+课程领域的共通代码标准库：封装领域模型、API 客户端等公共代码，供各应用与工具复用，提高系统一致性。领域模型的单一事实源是 qtcloud-course 服务端（Course → Lesson → Scene + Criterion）。
 
 ## 项目结构
 
