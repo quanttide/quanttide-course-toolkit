@@ -8,5 +8,7 @@
   "sortOrder": 1,
   "status": "published",
   "startSceneId": "scen-1",
+  "method": "real-world",
+  "onFail": "按各场景 fallback 救援后重做对应场景",
   "criteria": ["cri-1", "cri-2"]
 }

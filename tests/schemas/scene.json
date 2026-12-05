@@ -8,6 +8,13 @@
     "title":     {"type": "string"},
     "slug":      {"type": "string"},
     "videoUrl":  {"type": "string"},
+    "body":      {"type": "string"},
+    "sortOrder": {"type": "integer"},
+    "fallback": {
+      "type": "object",
+      "properties": {"title": {"type": "string"}, "description": {"type": "string"}},
+      "required": ["title", "description"]
+    },
     "steps": {
       "type": "array",
       "items": {

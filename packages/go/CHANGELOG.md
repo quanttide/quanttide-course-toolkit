@@ -1,5 +1,14 @@
 # Changelog
 
+## [go/v0.1.0-alpha.4] - 2026-12-05
+
+### Added
+
+- Scene 加 `body`：场景正文（Markdown）。课件正文在图文课时归这里，视频课时留空——视频场景填 `videoUrl` + `steps`，图文场景填 `body`，同一实体两种填充
+- Scene 加 `fallback`（`{title, description}`）：做不下去时的救援方案，对齐 `data/profile` 各场景的 `exception`
+- Scene 加 `sortOrder`：场景顺序，与 Course/Lesson 已有的 `sortOrder` 同一套（此前场景顺序无处安放）
+- Lesson 加 `method` / `onFail`：课时总验收的判定方式与未通过处置，对齐 `data/profile` 的 `acceptance.method` / `acceptance.on_fail`
+
 ## [go/v0.1.0-alpha.3] - 2026-08-26
 
 ### Added

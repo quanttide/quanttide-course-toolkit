@@ -54,6 +54,9 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	if l.CourseID != "prod" || l.StartSceneID != "scen-1" || len(l.Criteria) != 2 {
 		t.Fatalf("lesson = %+v", l)
 	}
+	if l.Method != "real-world" || l.OnFail == "" {
+		t.Fatalf("lesson 验收配置 = %+v", l)
+	}
 
 	var s course.Scene
 	if err := json.Unmarshal(fixture(t, "scene.json"), &s); err != nil {
@@ -62,6 +65,9 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	hasFields(t, fixture(t, "scene.json"), "id", "lessonId", "slug", "videoUrl", "choices")
 	if s.VideoURL == "" || len(s.Steps) != 1 || s.Choices == nil {
 		t.Fatalf("scene = %+v", s)
+	}
+	if s.Body == "" || s.SortOrder != 1 || s.Fallback == nil || s.Fallback.Title == "" {
+		t.Fatalf("scene 正文/顺序/救援方案 = %+v", s)
 	}
 
 	var cr course.Criterion

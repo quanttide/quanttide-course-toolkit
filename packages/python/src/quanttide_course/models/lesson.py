@@ -34,6 +34,10 @@ class Lesson(_Contract):
     sort_order: Optional[int] = Field(default=None, alias="sortOrder")
     status: Optional[Literal["draft", "published"]] = None
     start_scene_id: Optional[str] = Field(default=None, alias="startSceneId")
+    # 课时总验收的判定方式（如 real-world / automated）
+    method: Optional[str] = None
+    # 课时总验收未通过时的处置：回到哪一步、重做什么
+    on_fail: Optional[str] = Field(default=None, alias="onFail")
     criteria: list[str] = []
 
 
@@ -47,14 +51,26 @@ class Choice(_Contract):
     target_scene_id: str = Field(alias="targetSceneId")
 
 
+class Fallback(_Contract):
+    """场景做不下去时的救援方案。"""
+
+    title: str
+    description: str
+
+
 class Scene(_Contract):
     id: str
     lesson_id: str = Field(alias="lessonId")
     title: Optional[str] = None
     slug: str
     video_url: str = Field(alias="videoUrl")
+    # 场景正文（Markdown；视频场景留空）
+    body: Optional[str] = None
+    # 排序序号（场景顺序）
+    sort_order: Optional[int] = Field(default=None, alias="sortOrder")
     steps: list[Step] = []
     verify_tip: Optional[str] = Field(default=None, alias="verifyTip")
+    fallback: Optional[Fallback] = None
     choices: list[Choice]
     criteria: list[str] = []
 

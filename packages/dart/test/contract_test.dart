@@ -38,6 +38,8 @@ void main() {
     expect(l.courseId, 'prod');
     expect(l.startSceneId, 'scen-1');
     expect(l.criteria.length, 2);
+    expect(l.method, 'real-world');
+    expect(l.onFail, isNotNull);
 
     // Round-trip：序列化回 API 形态后可再次解析，值不变
     final again = Lesson.fromJson(l.toJson());
@@ -54,6 +56,9 @@ void main() {
     expect(s.videoUrl.endsWith('open.mp4'), isTrue);
     expect(s.steps.length, 1);
     expect(s.choices, isEmpty); // 空数组 = 终结场景（字段始终存在）
+    expect(s.body, isNotNull);
+    expect(s.sortOrder, 1);
+    expect(s.fallback?.title, '编辑器打不开');
   });
 
   test('criterion 契约', () {

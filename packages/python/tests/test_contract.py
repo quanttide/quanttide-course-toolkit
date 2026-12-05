@@ -53,6 +53,7 @@ def test_lesson_contract():
     l = Lesson.model_validate_json(fixture("lesson.json"))
     assert l.course_id == "prod" and l.start_scene_id == "scen-1"
     assert len(l.criteria) == 2
+    assert l.method == "real-world" and l.on_fail
 
     # Round-trip：dump 回 API 形态（camelCase）后可再次解析，值不变
     again = Lesson.model_validate(l.model_dump(by_alias=True))
@@ -66,6 +67,8 @@ def test_scene_contract():
     assert s.video_url.endswith("open.mp4") and len(s.steps) == 1 and isinstance(s.steps[0], Step)
     # choices 空数组 = 终结场景（服务端契约：字段始终存在）
     assert s.choices == []
+    assert s.body and s.sort_order == 1
+    assert s.fallback is not None and s.fallback.title == "编辑器打不开"
     assert Scene.model_validate(s.model_dump(by_alias=True)) == s
 
 

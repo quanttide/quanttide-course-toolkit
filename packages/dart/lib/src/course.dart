@@ -62,6 +62,10 @@ class Lesson {
   final String? status;
   /// 入口场景 ID
   final String? startSceneId;
+  /// 课时总验收的判定方式（如 real-world / automated）
+  final String? method;
+  /// 课时总验收未通过时的处置
+  final String? onFail;
   /// 引用的验收标准 ID 列表（课时总验收）
   final List<String> criteria;
 
@@ -75,6 +79,8 @@ class Lesson {
     this.sortOrder,
     this.status,
     this.startSceneId,
+    this.method,
+    this.onFail,
     this.criteria = const [],
   });
 
@@ -88,6 +94,8 @@ class Lesson {
         sortOrder: json['sortOrder'],
         status: json['status'],
         startSceneId: json['startSceneId'],
+        method: json['method'],
+        onFail: json['onFail'],
         criteria:
             (json['criteria'] as List?)?.cast<String>() ?? const [],
       );
@@ -102,6 +110,8 @@ class Lesson {
         'sortOrder': sortOrder,
         'status': status,
         'startSceneId': startSceneId,
+        'method': method,
+        'onFail': onFail,
         'criteria': criteria,
       });
 }
@@ -111,7 +121,6 @@ class Step {
   final String content;
 
   const Step({required this.order, required this.content});
-
   factory Step.fromJson(Map<String, dynamic> json) =>
       Step(order: _require(json, 'order'), content: _require(json, 'content'));
 
@@ -132,15 +141,37 @@ class Choice {
   Map<String, dynamic> toJson() => {'label': label, 'targetSceneId': targetSceneId};
 }
 
+class Fallback {
+  /// 卡住的情形（人类可读）
+  final String title;
+  /// 处置办法（怎么救回来）
+  final String description;
+
+  const Fallback({required this.title, required this.description});
+
+  factory Fallback.fromJson(Map<String, dynamic> json) => Fallback(
+        title: _require(json, 'title'),
+        description: _require(json, 'description'),
+      );
+
+  Map<String, dynamic> toJson() => {'title': title, 'description': description};
+}
+
 class Scene {
   final String id;
   final String lessonId;
   final String? title;
   final String slug;
   final String videoUrl;
+  /// 场景正文（Markdown；视频场景留空）
+  final String? body;
+  /// 排序序号（场景顺序）
+  final int? sortOrder;
   final List<Step> steps;
   /// 验证方式
   final String? verifyTip;
+  /// 做不下去时的救援方案
+  final Fallback? fallback;
   /// 分支选项（空数组表示终结场景；服务端契约字段始终存在）
   final List<Choice> choices;
   /// 引用的验收标准 ID 列表（每步判定）
@@ -152,8 +183,11 @@ class Scene {
     required this.slug,
     required this.videoUrl,
     this.title,
+    this.body,
+    this.sortOrder,
     this.steps = const [],
     this.verifyTip,
+    this.fallback,
     this.choices = const [],
     this.criteria = const [],
   });
@@ -164,8 +198,13 @@ class Scene {
         title: json['title'],
         slug: _require(json, 'slug'),
         videoUrl: _require(json, 'videoUrl'),
+        body: json['body'],
+        sortOrder: json['sortOrder'],
         steps: _listOf(json['steps'], Step.fromJson),
         verifyTip: json['verifyTip'],
+        fallback: json['fallback'] == null
+            ? null
+            : Fallback.fromJson(json['fallback'] as Map<String, dynamic>),
         choices: _listOf(json['choices'], Choice.fromJson),
         criteria: (json['criteria'] as List?)?.cast<String>() ?? const [],
       );
@@ -176,8 +215,11 @@ class Scene {
         'title': title,
         'slug': slug,
         'videoUrl': videoUrl,
+        'body': body,
+        'sortOrder': sortOrder,
         'steps': steps.map((s) => s.toJson()).toList(),
         'verifyTip': verifyTip,
+        'fallback': fallback?.toJson(),
         'choices': choices.map((c) => c.toJson()).toList(),
         'criteria': criteria,
       });

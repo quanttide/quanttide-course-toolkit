@@ -12,6 +12,8 @@
     "sortOrder":    {"type": "integer"},
     "status":       {"type": "string", "enum": ["draft", "published"]},
     "startSceneId": {"type": "string"},
+    "method":       {"type": "string"},
+    "onFail":       {"type": "string"},
     "criteria":     {"type": "array", "items": {"type": "string"}}
   },
   "required": ["id", "courseId", "title", "slug"]
