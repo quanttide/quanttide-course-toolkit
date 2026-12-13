@@ -1,5 +1,15 @@
 # Changelog
 
+## [go/v0.1.0-beta.1] - 2026-12-13
+
+### Changed （破坏性）
+
+- `Course` 按清单与库的结构重做：只留 `id`（UUID）、`title`、`name`（路由短名）、`level`（通识/学科/领域/职业）、`description`；课时不再进课程的 JSON，改由属性 `Lessons()` 按外键取，`AttachLessons` 挂载
+- `Lesson` 只留 `title`、`id`（结构化正文才有）、`courseId`（库里外键）、`content`（课件路径）；删掉 `slug` / `description` / `duration` / `sortOrder` / `status` / `startSceneId` / `method` / `onFail` / `criteria`
+- 课程删掉 `slug` / `status` / `sortOrder`
+- 新增 `ParseCourses`：清单两张表（`courses`、`lessons`），装载时按 `courseId` 挂课时
+- Scene / Criterion 不动（alpha.4 的 `body` / `fallback` / `sortOrder` 保留）
+
 ## [go/v0.1.0-alpha.4] - 2026-12-05
 
 ### Added
