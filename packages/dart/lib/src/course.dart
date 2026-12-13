@@ -1,6 +1,7 @@
-/// 课程领域模型：课程树三级 Course → Lesson → Scene，加验收标准 Criterion。
+/// 课程领域模型：课程与课时，加场景与验收标准 Criterion。
 ///
-/// 字段以 qtcloud-course 服务端 API 为准，JSON key 与 API camelCase 标签一一对应。
+/// 课程与课时以课程清单为准（Course 凭 courseId 取 Lesson）；场景与验收标准仍以
+/// qtcloud-course 服务端为准。JSON key 与 camelCase 标签一一对应。
 library;
 
 /// 解析 Map 字段的窄化辅助。
@@ -12,107 +13,87 @@ List<T> _listOf<T>(Object? raw, T Function(Map<String, dynamic>) fromJson) =>
 Map<String, dynamic> _compact(Map<String, dynamic> json) =>
     json..removeWhere((_, v) => v == null);
 
-class Course {
-  final String id;
-  final String name;
-  final String slug;
-  final String? description;
-  /// draft / published
-  final String? status;
-  final int? sortOrder;
-
-  const Course({
-    required this.id,
-    required this.name,
-    required this.slug,
-    this.description,
-    this.status,
-    this.sortOrder,
-  });
-
-  factory Course.fromJson(Map<String, dynamic> json) => Course(
-        id: _require(json, 'id'),
-        name: _require(json, 'name'),
-        slug: _require(json, 'slug'),
-        description: json['description'],
-        status: json['status'],
-        sortOrder: json['sortOrder'],
-      );
-
-  Map<String, dynamic> toJson() => _compact({
-        'id': id,
-        'name': name,
-        'slug': slug,
-        'description': description,
-        'status': status,
-        'sortOrder': sortOrder,
-      });
-}
-
 class Lesson {
-  final String id;
-  final String courseId;
   final String title;
-  final String slug;
-  final String? description;
-  /// 课时时长（分钟），默认45
-  final int? duration;
-  final int? sortOrder;
-  /// draft / published
-  final String? status;
-  /// 入口场景 ID
-  final String? startSceneId;
-  /// 课时总验收的判定方式（如 real-world / automated）
-  final String? method;
-  /// 课时总验收未通过时的处置
-  final String? onFail;
-  /// 引用的验收标准 ID 列表（课时总验收）
-  final List<String> criteria;
+  /// 课程服务里的课时 ID；只有结构化正文的课时才有
+  final String? id;
+  /// 所属课程的 ID（库里的外键）
+  final String courseId;
+  /// 课件路径，相对课程仓的 profile 目录
+  final String content;
 
   const Lesson({
-    required this.id,
-    required this.courseId,
     required this.title,
-    required this.slug,
-    this.description,
-    this.duration,
-    this.sortOrder,
-    this.status,
-    this.startSceneId,
-    this.method,
-    this.onFail,
-    this.criteria = const [],
+    required this.courseId,
+    required this.content,
+    this.id,
   });
 
   factory Lesson.fromJson(Map<String, dynamic> json) => Lesson(
-        id: _require(json, 'id'),
-        courseId: _require(json, 'courseId'),
         title: _require(json, 'title'),
-        slug: _require(json, 'slug'),
-        description: json['description'],
-        duration: json['duration'],
-        sortOrder: json['sortOrder'],
-        status: json['status'],
-        startSceneId: json['startSceneId'],
-        method: json['method'],
-        onFail: json['onFail'],
-        criteria:
-            (json['criteria'] as List?)?.cast<String>() ?? const [],
+        id: json['id'],
+        courseId: _require(json, 'courseId'),
+        content: _require(json, 'content'),
+      );
+
+  Map<String, dynamic> toJson() => _compact({
+        'title': title,
+        'id': id,
+        'courseId': courseId,
+        'content': content,
+      });
+}
+
+class Course {
+  final String id;
+  /// 课程名
+  final String title;
+  /// 路由短名
+  final String name;
+  /// 通识 / 学科 / 领域 / 职业
+  final String level;
+  /// 课程介绍
+  final String description;
+
+  /// 课时不写在课程上：按 courseId 取，装载前为空
+  final List<Lesson> _lessons;
+
+  Course({
+    required this.id,
+    required this.title,
+    required this.name,
+    required this.level,
+    required this.description,
+    List<Lesson> lessons = const [],
+  }) : _lessons = lessons;
+
+  /// 这门课的课时，按挂载顺序
+  List<Lesson> get lessons => List.unmodifiable(_lessons);
+
+  factory Course.fromJson(Map<String, dynamic> json) => Course(
+        id: _require(json, 'id'),
+        title: _require(json, 'title'),
+        name: _require(json, 'name'),
+        level: _require(json, 'level'),
+        description: _require(json, 'description'),
+      );
+
+  /// 把课时按 courseId 挂到这门课上，返回挂好的新实例
+  Course attachLessons(List<Lesson> lessons) => Course(
+        id: id,
+        title: title,
+        name: name,
+        level: level,
+        description: description,
+        lessons: lessons.where((lesson) => lesson.courseId == id).toList(),
       );
 
   Map<String, dynamic> toJson() => _compact({
         'id': id,
-        'courseId': courseId,
         'title': title,
-        'slug': slug,
+        'name': name,
+        'level': level,
         'description': description,
-        'duration': duration,
-        'sortOrder': sortOrder,
-        'status': status,
-        'startSceneId': startSceneId,
-        'method': method,
-        'onFail': onFail,
-        'criteria': criteria,
       });
 }
 

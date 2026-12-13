@@ -1,14 +1,6 @@
 {
-  "id": "less-1",
-  "courseId": "prod",
   "title": "创立故事",
-  "slug": "story",
-  "description": "了解 Vibe Coding 与课程形态",
-  "duration": 45,
-  "sortOrder": 1,
-  "status": "published",
-  "startSceneId": "scen-1",
-  "method": "real-world",
-  "onFail": "按各场景 fallback 救援后重做对应场景",
-  "criteria": ["cri-1", "cri-2"]
+  "id": "less-1",
+  "courseId": "4fe77a2f-a43f-4a46-a336-62c082eca754",
+  "content": "prod/lesson1-story/index.html"
 }

@@ -26,27 +26,29 @@ void main() {
     final data = fixture('course.json');
     hasRequired(data, 'course');
     final c = Course.fromJson(data);
-    expect(c.id, 'prod');
-    expect(c.slug, 'prod');
-    expect(c.status, 'published');
+    expect(c.name, 'prod');
+    expect(c.level, '职业');
+    expect(c.title, '生产实习');
+    expect(c.lessons, isEmpty);
   });
 
   test('lesson 契约 + round-trip', () {
     final data = fixture('lesson.json');
     hasRequired(data, 'lesson');
     final l = Lesson.fromJson(data);
-    expect(l.courseId, 'prod');
-    expect(l.startSceneId, 'scen-1');
-    expect(l.criteria.length, 2);
-    expect(l.method, 'real-world');
-    expect(l.onFail, isNotNull);
+    expect(l.title, '创立故事');
+    expect(l.courseId, isNotEmpty);
+    expect(l.content, isNotEmpty);
 
-    // Round-trip：序列化回 API 形态后可再次解析，值不变
+    // 按 courseId 挂到课程上：挂得上的留下，挂不上的不出现
+    final c = Course.fromJson(fixture('course.json')).attachLessons([l]);
+    expect(c.lessons.length, 1);
+
+    // Round-trip：序列化后可再次解析，值不变
     final again = Lesson.fromJson(l.toJson());
-    expect(again.id, l.id);
+    expect(again.title, l.title);
     expect(again.courseId, l.courseId);
-    expect(again.startSceneId, l.startSceneId);
-    expect(again.criteria, l.criteria);
+    expect(again.content, l.content);
   });
 
   test('scene 契约', () {

@@ -41,8 +41,8 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	if err := json.Unmarshal(fixture(t, "course.json"), &c); err != nil {
 		t.Fatal(err)
 	}
-	hasFields(t, fixture(t, "course.json"), "id", "name", "slug")
-	if c.ID != "prod" || c.Status != "published" || c.SortOrder != 1 {
+	hasFields(t, fixture(t, "course.json"), "id", "title", "name", "level", "description")
+	if c.Name != "prod" || c.Level != "职业" || c.Title != "生产实习" {
 		t.Fatalf("course = %+v", c)
 	}
 
@@ -50,12 +50,9 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	if err := json.Unmarshal(fixture(t, "lesson.json"), &l); err != nil {
 		t.Fatal(err)
 	}
-	hasFields(t, fixture(t, "lesson.json"), "id", "courseId", "title", "slug")
-	if l.CourseID != "prod" || l.StartSceneID != "scen-1" || len(l.Criteria) != 2 {
+	hasFields(t, fixture(t, "lesson.json"), "title", "courseId", "content")
+	if l.Title != "创立故事" || l.CourseID != c.ID {
 		t.Fatalf("lesson = %+v", l)
-	}
-	if l.Method != "real-world" || l.OnFail == "" {
-		t.Fatalf("lesson 验收配置 = %+v", l)
 	}
 
 	var s course.Scene
@@ -94,13 +91,7 @@ func TestContract_RoundTrip(t *testing.T) {
 	if err := json.Unmarshal(out, &back); err != nil {
 		t.Fatal(err)
 	}
-	if len(back.Criteria) != len(l.Criteria) || back.ID != l.ID || back.CourseID != l.CourseID ||
-		back.StartSceneID != l.StartSceneID || back.Duration != l.Duration {
+	if back != l {
 		t.Fatalf("round-trip mismatch: got %#v want %#v", back, l)
-	}
-	for i := range l.Criteria {
-		if back.Criteria[i] != l.Criteria[i] {
-			t.Fatalf("criteria[%d] mismatch", i)
-		}
 	}
 }

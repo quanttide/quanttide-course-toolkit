@@ -3,12 +3,11 @@
   "type": "object",
   "title": "Course",
   "properties": {
-    "id":          {"type": "string"},
+    "id":          {"type": "string", "format": "uuid"},
+    "title":       {"type": "string"},
     "name":        {"type": "string"},
-    "slug":        {"type": "string"},
-    "description": {"type": "string"},
-    "status":      {"type": "string", "enum": ["draft", "published"]},
-    "sortOrder":   {"type": "integer"}
+    "level":       {"type": "string", "enum": ["通识", "学科", "领域", "职业"]},
+    "description": {"type": "string"}
   },
-  "required": ["id", "name", "slug"]
+  "required": ["id", "title", "name", "level", "description"]
 }

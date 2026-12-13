@@ -1,5 +1,13 @@
 # Changelog
 
+## 未发布
+
+### Changed
+
+- **Course 与 Lesson 按清单与库的结构重做**：`Course` 只留 `id`（UUID）、`title`、`name`（路由短名）、`level`（通识/学科/领域/职业）、`description`，课时不进它的 JSON——用属性 `Lessons()` 按外键取（`AttachLessons` 挂）；`Lesson` 只留 `title`、`id`（结构化正文才有）、`courseId`（库里外键）、`content`（课件路径）。
+- 删掉的旧字段：课程 `slug` / `status` / `sortOrder`，课时 `slug` / `description` / `duration` / `sortOrder` / `status` / `startSceneId` / `method` / `onFail` / `criteria`。场景与验收标准（含 alpha.4 的 `body` / `fallback` / `sortOrder`）不动。
+- 新增 `ParseCourses`：清单两张表（`courses`、`lessons`），装载时按 `courseId` 把课时挂到课上。Go、Python、Dart 三侧同步，fixture 与 schema 一并换。
+
 本文件只记录主仓库级事件（结构、约定、跨包变更）；各语言包的版本变更见各包自己的 CHANGELOG。
 
 ## 未发布

@@ -1,12 +1,13 @@
-"""课程领域模型：课程树三级 Course → Lesson → Scene，加验收标准 Criterion.
+"""课程领域模型：课程与课时，加场景与验收标准 Criterion.
 
-字段以 qtcloud-course 服务端 API 为准；Python 属性使用 snake_case，
-序列化边界经 alias 转为 API 的 camelCase。
+课程与课时以课程清单为准（Course 凭 course_id 取 Lesson）；场景与验收标准
+仍以 qtcloud-course 服务端为准。Python 属性使用 snake_case，
+序列化边界经 alias 转为清单的 camelCase。
 """
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 
 class _Contract(BaseModel):
@@ -15,30 +16,37 @@ class _Contract(BaseModel):
     model_config = ConfigDict(frozen=True, populate_by_name=True)
 
 
-class Course(_Contract):
-    id: str
-    name: str
-    slug: str
-    description: Optional[str] = None
-    status: Optional[Literal["draft", "published"]] = None
-    sort_order: Optional[int] = Field(default=None, alias="sortOrder")
-
-
 class Lesson(_Contract):
-    id: str
-    course_id: str = Field(alias="courseId")
+    """课时：教学内容的最小组织单元，按 course_id 认亲。"""
+
     title: str
-    slug: str
-    description: Optional[str] = None
-    duration: Optional[int] = None  # 课时时长（分钟），默认45
-    sort_order: Optional[int] = Field(default=None, alias="sortOrder")
-    status: Optional[Literal["draft", "published"]] = None
-    start_scene_id: Optional[str] = Field(default=None, alias="startSceneId")
-    # 课时总验收的判定方式（如 real-world / automated）
-    method: Optional[str] = None
-    # 课时总验收未通过时的处置：回到哪一步、重做什么
-    on_fail: Optional[str] = Field(default=None, alias="onFail")
-    criteria: list[str] = []
+    id: Optional[str] = None  # 课程服务里的课时 ID，只有结构化正文的课时才有
+    course_id: str = Field(alias="courseId")  # 所属课程的 ID（库里的外键）
+    content: str  # 课件路径，相对课程仓的 profile 目录
+
+
+class Course(_Contract):
+    """课程：课时不写在课程上，按 course_id 取（见 lessons 属性）。"""
+
+    id: str  # UUID，跨系统认课用
+    title: str  # 课程名
+    name: str  # 路由短名
+    level: Literal["通识", "学科", "领域", "职业"]  # 课程所属的一段
+    description: str  # 课程介绍
+
+    _lessons: list[Lesson] = PrivateAttr(default_factory=list)
+
+    @property
+    def lessons(self) -> list[Lesson]:
+        """这门课的课时，按挂载顺序；装载前为空。"""
+        return list(self._lessons)
+
+    def attach_lessons(self, lessons: list[Lesson]) -> "Course":
+        """把课时按 course_id 挂到这门课上，返回挂好的新实例。"""
+        mine = [lesson for lesson in lessons if lesson.course_id == self.id]
+        attached = self.model_copy()
+        attached._lessons = mine
+        return attached
 
 
 class Step(_Contract):

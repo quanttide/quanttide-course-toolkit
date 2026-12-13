@@ -44,16 +44,16 @@ def test_course_contract():
     data = fixture_dict("course.json")
     has_required(data, "course")
     c = Course.model_validate_json(fixture("course.json"))
-    assert c.id == "prod" and c.slug == "prod" and c.status == "published"
+    assert c.name == "prod" and c.level == "职业" and c.title == "生产实习"
 
 
 def test_lesson_contract():
     data = fixture_dict("lesson.json")
     has_required(data, "lesson")
     l = Lesson.model_validate_json(fixture("lesson.json"))
-    assert l.course_id == "prod" and l.start_scene_id == "scen-1"
-    assert len(l.criteria) == 2
-    assert l.method == "real-world" and l.on_fail
+    assert l.course_id == "4fe77a2f-a43f-4a46-a336-62c082eca754"
+    assert l.title == "创立故事" and l.content == "prod/lesson1-story/index.html"
+
 
     # Round-trip：dump 回 API 形态（camelCase）后可再次解析，值不变
     again = Lesson.model_validate(l.model_dump(by_alias=True))

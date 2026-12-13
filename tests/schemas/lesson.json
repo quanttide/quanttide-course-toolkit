@@ -3,18 +3,10 @@
   "type": "object",
   "title": "Lesson",
   "properties": {
-    "id":           {"type": "string"},
-    "courseId":     {"type": "string"},
-    "title":        {"type": "string"},
-    "slug":         {"type": "string"},
-    "description":  {"type": "string"},
-    "duration":     {"type": "integer"},
-    "sortOrder":    {"type": "integer"},
-    "status":       {"type": "string", "enum": ["draft", "published"]},
-    "startSceneId": {"type": "string"},
-    "method":       {"type": "string"},
-    "onFail":       {"type": "string"},
-    "criteria":     {"type": "array", "items": {"type": "string"}}
+    "title":    {"type": "string"},
+    "id":       {"type": "string"},
+    "courseId": {"type": "string"},
+    "content":  {"type": "string"}
   },
-  "required": ["id", "courseId", "title", "slug"]
+  "required": ["title", "courseId", "content"]
 }

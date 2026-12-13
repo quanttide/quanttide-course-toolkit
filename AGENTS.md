@@ -4,7 +4,7 @@
 
 课程领域的**共通代码标准库**：封装领域模型、API 客户端等公共代码，供各应用与工具复用，目标是提高系统一致性——同一份领域事实，所有语言一个口径。
 
-- **领域模型的单一事实源是 [qtcloud-course](https://github.com/quanttide/qtcloud-course) 服务端**（`src/provider/internal/domain`）。各语言包的模型与 JSON 标签必须与其一一对应，不许自创字段或语义。
+- **课程与课时的单一事实源是课程清单**：`Course` 是 `id`（UUID）、`title`、路由短名 `name`、段 `level`、`description`，课时不在课程上序列化——`Lesson` 带 `courseId`（库里的外键）、`title`、`id`（结构化正文才有）、`content`（课件路径），课程用属性 `Lessons` 按外键取。各语言包的模型与 JSON 标签必须与清单一一对应，不许自创字段或语义。
 - 领域模型当前形态：课程树三级 `Course → Lesson → Scene`，加验收标准 `Criterion`（学习云的 completion.criterion_id 直连其 ID，无本地副本/映射表）。旧 Lecture 模型已废弃。
 - 跨语言契约测试放 `tests/`，共享标本用 `tests/fixtures/`；新增模型时同步补标本与各语言用例。
 

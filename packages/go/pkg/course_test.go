@@ -8,34 +8,26 @@ import (
 	course "github.com/quanttide/quanttide-course-toolkit/packages/go/pkg"
 )
 
-// 课程树标本：与 qtcloud-course seed 数据同构。
+// 课程标本：与课程清单 courses.json 同构；课时不在课程上。
 const courseTree = `{
-  "id": "prod",
-  "name": "生产实习",
-  "slug": "prod",
-  "description": "走进真实业务",
-  "status": "published",
-  "sortOrder": 1
+  "id": "4fe77a2f-a43f-4a46-a336-62c082eca754",
+  "title": "生产实习",
+  "name": "prod",
+  "level": "职业",
+  "description": "拿企业真实课题当毕业论文"
 }`
 
 const lessonTree = `[
   {
-    "id": "less-1",
-    "courseId": "prod",
     "title": "创立故事",
-    "slug": "story",
-    "duration": 45,
-    "sortOrder": 1,
-    "status": "published",
-    "startSceneId": "scen-1",
-    "criteria": ["cri-1", "cri-2"]
+    "id": "less-1",
+    "courseId": "4fe77a2f-a43f-4a46-a336-62c082eca754",
+    "content": "prod/lesson1-story/index.html"
   },
   {
-    "id": "less-2",
-    "courseId": "prod",
     "title": "立项",
-    "slug": "kickoff",
-    "sortOrder": 2
+    "courseId": "4fe77a2f-a43f-4a46-a336-62c082eca754",
+    "content": "prod/lesson2-kickoff/index.html"
   }
 ]`
 
@@ -58,14 +50,21 @@ const criterionTree = `[
   {"id": "cri-2", "lessonId": "less-1", "title": "完成全部场景", "description": "课时内所有场景通过"}
 ]`
 
-// TestCourse_UnmarshalJSON 字段与服务端 API 对齐（camelCase、omitempty 不回填零值）。
+// TestCourse_UnmarshalJSON 字段与课程清单对齐；课时不在课程的 JSON 里。
 func TestCourse_UnmarshalJSON(t *testing.T) {
 	var c course.Course
 	if err := json.Unmarshal([]byte(courseTree), &c); err != nil {
 		t.Fatalf("unmarshal: %v", err)
 	}
-	if c.ID != "prod" || c.Slug != "prod" || c.SortOrder != 1 || c.Status != "published" {
+	if c.Name != "prod" || c.Level != "职业" || c.Title != "生产实习" {
 		t.Fatalf("unexpected course: %+v", c)
+	}
+	raw, err := json.Marshal(c)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if strings.Contains(string(raw), "lessons") {
+		t.Fatalf("课时不该写进课程的 JSON：%s", raw)
 	}
 }
 
@@ -74,18 +73,16 @@ func TestLesson_ParseAndBack(t *testing.T) {
 	if err != nil {
 		t.Fatalf("parse: %v", err)
 	}
-	if len(lessons) != 2 || lessons[0].ID != "less-1" || lessons[0].StartSceneID != "scen-1" {
+	if len(lessons) != 2 || lessons[0].Title != "创立故事" || lessons[1].CourseID == "" {
 		t.Fatalf("unexpected lessons: %+v", lessons)
 	}
-	// 零值字段不输出（omitempty 与服务端一致）
+	// 没有课时 ID 的课不输出 id（omitempty）
 	raw, err := json.Marshal(lessons[1])
 	if err != nil {
 		t.Fatalf("marshal: %v", err)
 	}
-	for _, banned := range []string{"startSceneId", "criteria", "duration"} {
-		if strings.Contains(string(raw), banned) {
-			t.Fatalf("字段 %s 不应出现在零值序列化结果：%s", banned, raw)
-		}
+	if strings.Contains(string(raw), `"id"`) {
+		t.Fatalf("没有 ID 的课时不该输出 id：%s", raw)
 	}
 }
 
