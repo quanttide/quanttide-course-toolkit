@@ -1,5 +1,7 @@
 # TypeScript API 参考
 
+> **已废弃**：本组件已停止维护，待重新设计后再使用。`0.1.0` 及之前的接口仅作历史记录保留，不再作为接入依据。
+
 npm 包 `quanttide-course`，当前版本 `0.1.0`（正式版）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
 
 本包覆盖课程云的四个核心实体——课程 `Course`、课时 `Lesson` / `LessonContent`、场景 `Scene`、验收标准 `Criterion`——以及课程清单取法与课程服务客户端。

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Deprecated
+
+- TypeScript SDK 标注废弃，待重新设计后再使用；`0.1.0` 及之前的接口仅作历史记录保留
+
 ## [0.1.0] - 2026-12-15
 
 ### Changed

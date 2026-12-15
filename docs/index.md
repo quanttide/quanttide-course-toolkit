@@ -9,7 +9,7 @@
 ### API 参考
 
 - [Go API 参考](api-references/go.md) —— `packages/go` 的课程云模型、清单取法与路由常量
-- [TypeScript API 参考](api-references/typescript.md) —— `quanttide-course` 的模型、清单取法与 `CourseClient`
+- [TypeScript API 参考](api-references/typescript.md) —— `quanttide-course` 的模型、清单取法与 `CourseClient`（**已废弃**，待重新设计后再使用）
 - [React API 参考](api-references/react.md) —— `react-quanttide-course` 的 `ContentGate` 与 `LessonContentView`
 - [Dart API 参考](api-references/dart.md) —— `quanttide_course` 的课程云模型与清单取法
 - [Rust API 参考](api-references/rust.md) —— `quanttide-course` 的课程云模型、清单取法与 API 路由路径

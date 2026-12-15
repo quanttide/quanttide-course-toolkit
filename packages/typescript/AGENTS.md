@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **状态：已废弃。** 本组件待重新设计后再使用；`0.1.0` 及之前的接口仅作历史记录保留。
+
 ## 提交约定
 
 参见 [quanttide-data-toolkit AGENTS.md](https://github.com/quanttide/quanttide-data-toolkit/blob/main/AGENTS.md) 的提交规范。
