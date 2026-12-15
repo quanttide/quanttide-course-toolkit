@@ -188,7 +188,7 @@ final criteria = (rawLesson['criteria'] as List<dynamic>)
 ## 消费者接入
 
 - `apps/qtclass/src/studio`：`lib/services/course_content.dart` 用本包解析 qtclass provider `GET /content`（version 3）的 `lessons[].content / scenes / criteria`，课时内容页按 `LessonContent / Scene / Criterion` 渲染；`Course / Lesson` 目录仍用应用侧展示投影，不替换。
-- `apps/qtcloud-course/src/studio`：暂未接入——其课时编辑模型是 Markdown 块模型，与课程云 `Scene / Criterion` 的映射尚未确定。
+- `apps/qtcloud-course/src/studio`：`lib/services/lesson_cloud.dart` 把 profile 课时 `index.json` 映射为 `LessonContent / Scene / Criterion` 并做「课程云结构」预览；Markdown 写作与 `index.json` 的写回同步尚未确定。
 
 ## 版本与发布
 

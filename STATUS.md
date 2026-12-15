@@ -27,12 +27,12 @@
 
 - `quanttide-course`（npm）：`apps/qtcloud-course/src/lite`、`apps/qtclass/src/lite` 已用 `0.1.0`
 - `react-quanttide-course`（npm）：`apps/qtcloud-course/src/lite`、`apps/qtclass/src/lite` 已用 `0.1.0`（`LessonContentView` / `ContentGate`）
-- `quanttide_course`（pub.dev）：`apps/qtclass/src/studio` 已用 `^0.2.0-beta.1`（课时内容页读 `/content` 的 `LessonContent / Scene / Criterion`）；`apps/qtcloud-course/src/studio` 未引入
+- `quanttide_course`（pub.dev）：`apps/qtclass/src/studio` 已用 `^0.2.0-beta.1`（课时内容页读 `/content` 的 `LessonContent / Scene / Criterion`）；`apps/qtcloud-course/src/studio` 已用 `^0.2.0-beta.1`（课时 `index.json` → 课程云结构预览）
 - `quanttide-course`（PyPI）：无引用
 
 ## 决策与待收口
 
 - **Dart**：按先例从 `0.2.0-beta.1` 继续迭代（beta → rc → 正式）；API 参考 `docs/api-references/dart.md` 待接入验证后验收。线上稳定版仍为旧 `0.1.1`（Lecture/freezed）。
-- **qtcloud-course Studio**：其课时编辑模型仍是 Markdown 块模型（`LessonStep / NoteBlock / CopyBlock…`），与课程云 `LessonContent / Scene / Criterion` 尚未建立映射，暂不具备引入 Dart SDK 的条件。
+- **qtcloud-course Studio**：已开始接入 Dart SDK（`index.json` 映射为 `LessonContent / Scene / Criterion` 做结构预览）；Markdown 块模型与 `index.json` / 课程云模型的双向同步尚未定。
 - **Python**：版本基线定为 `0.1.0-alpha.1`，暂时不动；后续推进时再处理 PyPI 发布与发布工作流。
 - `README.md` / `AGENTS.md` 引用的 `ROADMAP.md` 在仓库中不存在。
