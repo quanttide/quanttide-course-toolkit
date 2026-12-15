@@ -2,7 +2,7 @@
 
 仓库约定与常见任务的贡献指南。定位、结构与领域模型事实源见 [AGENTS.md](AGENTS.md)。
 
-## 发布标签规范（Go 包）
+## 发布标签规范
 
 本仓库所有发布标签遵循统一格式 `<scope>/vX.Y.Z`，如 `go/v0.1.0-alpha.2`、`dart/v0.1.1`。**主标签一律挂 GitHub Release**，作为人可读的版本事实源。
 
@@ -32,6 +32,15 @@ gh release create "go/$VERSION" --prerelease ...
 - 别名标签是发布机制的机器侧产物：不设 Release、不出现在 CHANGELOG 版本头，也不要手工删除或移动；
 - 漏打别名标签时，包虽然"已发布"但实际不可被任何消费者获取（alpha.1 即此教训）；
 - 其余语言包（python/dart）不受此规则影响，只打主标签。
+
+### TypeScript / React 包
+
+| 包 | 标签 | npm 包名 | 质量门 |
+|----|------|----------|--------|
+| `packages/typescript` | `typescript/vX.Y.Z` | `quanttide-course` | `npm ci && npm run typecheck && npm test && npm run build` |
+| `packages/react` | `react/vX.Y.Z` | `react-quanttide-course` | 同上 |
+
+npm 版本号不带 `v` 前缀；工作流校验 tag ↔ `package.json` ↔ CHANGELOG 后发布。`packages/react` 依赖 `packages/typescript` 时，依赖版本随核心包同改。
 
 ## 版本号以契约测试为准
 

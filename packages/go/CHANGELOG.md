@@ -1,5 +1,12 @@
 # Changelog
 
+## 未发布
+
+### Changed
+
+- `Scene.videoUrl` 改为可选（`omitempty`）：图文场景不填，不再用空字符串表示缺失；同步 Schema `required` 移除 `videoUrl`
+- 明确 `Scene.criteria` / 课时级 `criteria` 为 `Criterion` 实体 ID 引用列表，不是验收文本摘要
+
 ## [go/v0.1.0] - 2026-12-15
 
 ### Changed

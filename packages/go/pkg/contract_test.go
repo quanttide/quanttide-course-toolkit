@@ -59,7 +59,7 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	if err := json.Unmarshal(fixture(t, "scene.json"), &s); err != nil {
 		t.Fatal(err)
 	}
-	hasFields(t, fixture(t, "scene.json"), "id", "lessonId", "slug", "videoUrl", "choices")
+	hasFields(t, fixture(t, "scene.json"), "id", "lessonId", "slug", "choices")
 	if s.VideoURL == "" || len(s.Steps) != 1 || s.Choices == nil {
 		t.Fatalf("scene = %+v", s)
 	}

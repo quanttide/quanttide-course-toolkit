@@ -100,6 +100,17 @@ func TestScene_UnmarshalJSON(t *testing.T) {
 	}
 }
 
+// TestScene_OptionalVideoURL 图文场景不带 videoUrl，反序列化正常（不用空字符串表达缺失）。
+func TestScene_OptionalVideoURL(t *testing.T) {
+	var s course.Scene
+	if err := json.Unmarshal([]byte(`{"id":"s1","lessonId":"l1","slug":"read","body":"正文","choices":[]}`), &s); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	if s.VideoURL != "" || s.Body == "" {
+		t.Fatalf("scene = %+v", s)
+	}
+}
+
 // TestCriterion_SceneID_Optional 场景级标准带 sceneId，课时级为空——单一事实源直连语义。
 func TestCriterion_SceneID_Optional(t *testing.T) {
 	cs := []*course.Criterion{}

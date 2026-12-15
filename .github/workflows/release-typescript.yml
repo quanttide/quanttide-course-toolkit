@@ -1,0 +1,81 @@
+name: release-typescript
+
+on:
+  push:
+    tags:
+      - 'typescript/*'
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/typescript
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: validate release metadata
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          case "$RELEASE_TAG" in
+            typescript/v*) ;;
+            *) echo "expected a typescript/vX.Y.Z tag, got $RELEASE_TAG" >&2; exit 1 ;;
+          esac
+
+          VERSION="${RELEASE_TAG#typescript/v}"
+          test "$(node -p "require('./package.json').version")" = "$VERSION" || {
+            echo "package.json version does not match tag $RELEASE_TAG" >&2
+            exit 1
+          }
+          grep -Fq "## [$VERSION]" CHANGELOG.md
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  publish:
+    needs: quality-gates
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/typescript
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+      - run: npm run build
+
+      # 预发布不抢 latest：按版本号里的段位给 dist-tag（-alpha.N → alpha，-beta.N → beta，
+      # -rc.N → rc），正式版才落 latest。否则预发布号会顶掉 latest。
+      - name: publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_API_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          NAME=$(node -p "require('./package.json').name")
+          if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} 已发布，跳过 publish（幂等）"
+            exit 0
+          fi
+          case "$VERSION" in
+            *-alpha.*) TAG=alpha ;;
+            *-beta.*)  TAG=beta ;;
+            *-rc.*)    TAG=rc ;;
+            *)         TAG=latest ;;
+          esac
+          echo "publish ${VERSION} with dist-tag ${TAG}"
+          npm publish --tag "$TAG"

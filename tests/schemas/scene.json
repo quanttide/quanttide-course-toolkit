@@ -7,7 +7,7 @@
     "lessonId":  {"type": "string"},
     "title":     {"type": "string"},
     "slug":      {"type": "string"},
-    "videoUrl":  {"type": "string"},
+    "videoUrl":  {"type": "string", "description": "视频场景的视频地址；图文场景省略，不用空字符串表示缺失"},
     "body":      {"type": "string"},
     "sortOrder": {"type": "integer"},
     "fallback": {
@@ -32,7 +32,7 @@
         "required": ["label", "targetSceneId"]
       }
     },
-    "criteria": {"type": "array", "items": {"type": "string"}}
+    "criteria": {"type": "array", "items": {"type": "string"}, "description": "Criterion 实体 ID 引用列表，不是验收文本摘要"}
   },
-  "required": ["id", "lessonId", "slug", "videoUrl", "choices"]
+  "required": ["id", "lessonId", "slug", "choices"]
 }

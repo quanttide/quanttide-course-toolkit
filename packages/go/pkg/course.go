@@ -78,14 +78,14 @@ type Scene struct {
 	LessonID  string    `json:"lessonId"`        // 所属课时
 	Title     string    `json:"title,omitempty"` // 场景标题
 	Slug      string    `json:"slug"`
-	VideoURL  string    `json:"videoUrl"`            // 本段视频地址（图文场景为空）
+	VideoURL  string    `json:"videoUrl,omitempty"` // 本段视频地址（图文场景不填，不用空字符串）
 	Body      string    `json:"body,omitempty"`      // 场景正文（Markdown；视频场景留空）
 	Steps     []Step    `json:"steps,omitempty"`     // 操作步骤列表
 	VerifyTip string    `json:"verifyTip,omitempty"` // 验证方式
 	Fallback  *Fallback `json:"fallback,omitempty"`  // 做不下去时的救援方案
 	Choices   []Choice  `json:"choices"`             // 分支选项（空数组表示终结）
 	SortOrder int       `json:"sortOrder,omitempty"` // 排序序号（场景顺序）
-	// Criteria 引用本场景完成的验收标准（每步判定——与课时级同构，
+	// Criteria 引用本场景完成的验收标准 ID（Criterion.id；每步判定——与课时级同构，
 	// 课时总验收 = 场景全过 + 跨场景约束）。
 	Criteria []string `json:"criteria,omitempty"`
 }

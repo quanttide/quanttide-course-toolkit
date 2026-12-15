@@ -1,0 +1,47 @@
+# react-quanttide-course
+
+量潮课程领域的 React 绑定：把课程云 Lite 与课堂 Lite 共用的展示组件收成一个包。
+
+分层约定：领域模型、清单取法在核心包 [`quanttide-course`](../typescript)；本包只放 React 展示组件。只有一个使用方需要的页面结构、路由和 CSS 留在使用方。
+
+## 安装
+
+```bash
+npm install react-quanttide-course react
+```
+
+## 使用
+
+```tsx
+import { ContentGate, Markdown } from "react-quanttide-course";
+
+<Markdown text={scene.body} />;
+
+<ContentGate hasContent={hasContent} load={loadContent} reload={reloadContent}>
+  <App />
+</ContentGate>;
+```
+
+## 导出
+
+| 符号 | 说明 |
+|------|------|
+| `Markdown` | 极简 Markdown 渲染：标题、段落、列表、粗体、行内代码，不引第三方渲染器 |
+| `ContentGate` | 内容闸门：加载中 / 失败可重试 / 就绪三段式，装载与缓存由使用方注入 |
+
+## 开发
+
+```bash
+npm install
+npm run typecheck
+npm test
+npm run build
+```
+
+## 发布
+
+推送 `react/vX.Y.Z` tag 触发 `.github/workflows/release-react.yml`（质量门校验 tag ↔ `package.json` ↔ CHANGELOG，再发布）。依赖 `quanttide-course` 的版本随语言核心包升级同改。
+
+## 许可
+
+[Apache License 2.0](./LICENSE)
