@@ -20,7 +20,7 @@ const scenes: Scene[] = [
     lessonId: 'lesson-1',
     title: '第一步',
     slug: 'step-1',
-    body: '把文字**视觉化**。',
+    body: '## 做什么\n\n把文字**视觉化**。\n\n| 项目 | 说明 |\n| --- | --- |\n| 一 | 二 |',
     sortOrder: 1,
     fallback: { title: '片段太长', description: '先截取一个片段' },
     criteria: ['cri-scene'],
@@ -48,7 +48,9 @@ describe('LessonPlayer', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: '第一课' })).toBeTruthy()
     expect(screen.getByText('第一步')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: '做什么' })).toBeTruthy()
     expect(screen.getByText('视觉化').tagName).toBe('STRONG')
+    expect(screen.getByRole('table')).toBeTruthy()
     expect(screen.getByText('场景验收')).toBeTruthy()
     expect(screen.getByText('卡住了 · 片段太长')).toBeTruthy()
     expect(screen.getByText('第 1 / 2 步')).toBeTruthy()

@@ -13,9 +13,9 @@ npm install react-quanttide-course react
 ## 使用
 
 ```tsx
-import { ContentGate, Markdown } from "react-quanttide-course";
+import { ContentGate, LessonPlayer } from "react-quanttide-course";
 
-<Markdown text={scene.body} />;
+<LessonPlayer lesson={lesson} scenes={scenes} criteria={criteria} />;
 
 <ContentGate hasContent={hasContent} load={loadContent} reload={reloadContent}>
   <App />
@@ -26,9 +26,8 @@ import { ContentGate, Markdown } from "react-quanttide-course";
 
 | 符号 | 说明 |
 |------|------|
-| `Markdown` | 极简 Markdown 渲染：标题、段落、列表、粗体、行内代码，不引第三方渲染器 |
 | `ContentGate` | 内容闸门：加载中 / 失败可重试 / 就绪三段式，装载与缓存由使用方注入 |
-| `LessonPlayer` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与课时验收 |
+| `LessonPlayer` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与课时验收；正文用 `react-markdown` 渲染 |
 
 ## 开发
 

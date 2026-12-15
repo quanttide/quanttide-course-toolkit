@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.0-alpha.4] - 2026-12-15
+
+### Changed
+
+- 移除自写 Markdown 渲染器与 `Markdown` 导出：`LessonPlayer` 改用 `react-markdown` + `remark-gfm` 渲染场景正文
+
 ## [0.1.0-alpha.3] - 2026-12-15
 
 ### Added

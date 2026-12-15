@@ -1,6 +1,6 @@
 # React API 参考
 
-npm 包 `react-quanttide-course`，当前版本 `0.1.0-alpha.3`（alpha）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
+npm 包 `react-quanttide-course`，当前版本 `0.1.0-alpha.4`（alpha）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
 
 本包只放课程领域两个 Lite 共用的 React 展示组件；领域模型、清单取法与课程服务客户端在核心包 [`quanttide-course`](./typescript.md)。只有一个使用方需要的页面结构、路由和 CSS 留在使用方。
 
@@ -12,23 +12,12 @@ npm install react-quanttide-course react
 
 | 符号 | 说明 |
 |------|------|
-| `Markdown` | 极简 Markdown 渲染（标题、段落、列表、粗体、行内代码） |
 | `ContentGate` | 内容闸门：加载中 / 失败可重试 / 就绪三段式，装载与缓存由使用方注入 |
-| `LessonPlayer` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与验收 |
+| `LessonPlayer` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与验收；正文由 `react-markdown` + `remark-gfm` 渲染 |
 
 类型：`ContentGateProps`、`LessonPlayerProps`。
 
 ## 组件
-
-### Markdown
-
-```tsx
-import { Markdown } from 'react-quanttide-course'
-
-<Markdown text={scene.body ?? ''} />
-```
-
-只覆盖正文实际用到的语法：标题、段落、无序/有序列表、`**粗体**`、`` `行内代码`。未覆盖的语法按普通文本输出，不丢内容；不引第三方渲染器。
 
 ### ContentGate
 
@@ -65,10 +54,12 @@ import { LessonPlayer } from 'react-quanttide-course'
 
 一次只渲染一个场景：视频、Markdown 正文、操作步骤、验证提示、救援方案、场景验收；走完所有场景后进入课时验收（课时级验收标准、判定方式、未通过处置），可回退与重看。
 
+Markdown 正文由 `react-markdown` 渲染，GFM 语法（表格、删除线、任务列表）由 `remark-gfm` 支持；不自实现渲染器。
+
 组件只输出类名，不内联样式；页面结构、路由与 CSS 由使用方提供。
 
 ## 版本与发布
 
 npm 版本不带 `v` 前缀；发布 tag 为 `react/vX.Y.Z`。依赖 `quanttide-course` 的版本随核心包升级同改。
 
-当前 `0.1.0-alpha.3`。
+当前 `0.1.0-alpha.4`。

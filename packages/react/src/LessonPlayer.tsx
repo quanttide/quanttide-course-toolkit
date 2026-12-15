@@ -1,8 +1,9 @@
 // 课时播放器：按课程云的课时内容（LessonContent / Scene / Criterion）渲染分步正文与验收。
 // 一次只出现一个场景，走完最后一步进入课时验收；样式由使用方提供的类名承载。
 import { useState } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import type { Criterion, LessonContent, Scene } from 'quanttide-course'
-import { Markdown } from './Markdown.js'
 
 export interface LessonPlayerProps {
   lesson: LessonContent
@@ -53,7 +54,7 @@ export function LessonPlayer({ lesson, scenes, criteria }: LessonPlayerProps) {
           ) : null}
           {scene.body ? (
             <div className="body">
-              <Markdown text={scene.body} />
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{scene.body}</ReactMarkdown>
             </div>
           ) : null}
           {scene.steps && scene.steps.length > 0 ? (
