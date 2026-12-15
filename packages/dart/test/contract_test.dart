@@ -55,12 +55,23 @@ void main() {
     final data = fixture('scene.json');
     hasRequired(data, 'scene');
     final s = Scene.fromJson(data);
-    expect(s.videoUrl.endsWith('open.mp4'), isTrue);
+    expect(s.videoUrl?.endsWith('open.mp4'), isTrue);
     expect(s.steps.length, 1);
     expect(s.choices, isEmpty); // 空数组 = 终结场景（字段始终存在）
     expect(s.body, isNotNull);
     expect(s.sortOrder, 1);
     expect(s.fallback?.title, '编辑器打不开');
+
+    // 图文场景不填 videoUrl：解析为空，序列化时省略字段
+    final imageOnly = Scene.fromJson({
+      'id': 'scen-2',
+      'lessonId': 'less-1',
+      'slug': 'read',
+      'body': '## 阅读',
+      'choices': [],
+    });
+    expect(imageOnly.videoUrl, isNull);
+    expect(imageOnly.toJson().containsKey('videoUrl'), isFalse);
   });
 
   test('criterion 契约', () {

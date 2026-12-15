@@ -11,8 +11,8 @@ quanttide-course-toolkit/
 ├── ROADMAP.md         # 路线图
 ├── packages/
 │   ├── go/            # Go SDK
-│   ├── python/        # Python SDK（待迁移：Lecture → Lesson）
-│   ├── dart/          # Dart SDK（待迁移：Lecture → Lesson）
+│   ├── python/        # Python SDK
+│   ├── dart/          # Dart SDK
 │   ├── typescript/    # TypeScript SDK（npm 包 quanttide-course）
 │   └── react/         # React 绑定（npm 包 react-quanttide-course）
 └── tests/             # 跨语言契约测试与共享标本

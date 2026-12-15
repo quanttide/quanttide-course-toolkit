@@ -143,7 +143,8 @@ class Scene {
   final String lessonId;
   final String? title;
   final String slug;
-  final String videoUrl;
+  /// 本段视频地址；图文场景不填，不用空字符串表示缺失
+  final String? videoUrl;
   /// 场景正文（Markdown；视频场景留空）
   final String? body;
   /// 排序序号（场景顺序）
@@ -162,7 +163,7 @@ class Scene {
     required this.id,
     required this.lessonId,
     required this.slug,
-    required this.videoUrl,
+    this.videoUrl,
     this.title,
     this.body,
     this.sortOrder,
@@ -178,7 +179,7 @@ class Scene {
         lessonId: _require(json, 'lessonId'),
         title: json['title'],
         slug: _require(json, 'slug'),
-        videoUrl: _require(json, 'videoUrl'),
+        videoUrl: json['videoUrl'],
         body: json['body'],
         sortOrder: json['sortOrder'],
         steps: _listOf(json['steps'], Step.fromJson),
