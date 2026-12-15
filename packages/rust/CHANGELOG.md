@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-15
+
+### Added
+
+- 课程域 API 路由模板与路径构造函数：`ROUTE_COURSES / ROUTE_LESSONS / ROUTE_SCENES / ROUTE_CRITERIA`、单资源与子资源模板，以及 `course_path`、`lesson_path`、`scene_path`、`criterion_path`、`course_lessons_path`、`lesson_scenes_path`、`lesson_criteria_path`、`scene_criteria_path`（与 Go 包 `pkg/api.go` 同源）
+
 ## [0.1.0-alpha.1] - 2026-12-15
 
 ### Added

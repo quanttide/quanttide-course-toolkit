@@ -10,14 +10,14 @@
 
 ```toml
 [dependencies]
-quanttide-course = "0.1.0-alpha.1"
+quanttide-course = "0.1.0-alpha.2"
 ```
 
 ## 使用
 
 ```rust
 use quanttide_course::{
-    LessonContent, Scene, parse_courses, get_course, lessons_of, get_lesson,
+    LessonContent, Scene, lesson_scenes_path, parse_courses, get_course, lessons_of, get_lesson,
 };
 
 let courses = parse_courses(include_str!("courses.json"))?;
@@ -27,6 +27,7 @@ let lesson = get_lesson(lessons, "lesson1-story");
 
 let content: LessonContent = serde_json::from_str(raw_content)?;
 let scene: Scene = serde_json::from_str(raw_scene)?;
+let scenes_path = lesson_scenes_path(&content.id); // /lessons/{id}/scenes
 ```
 
 ## API 参考

@@ -1,15 +1,23 @@
 //! quanttide-course Rust 库
 //!
 //! 课程研发领域 Rust 语言工具包：课程云事实源模型
-//! （`Course` / `Lesson` / `LessonContent` / `Scene` / `Criterion`）与课程清单取法。
+//! （`Course` / `Lesson` / `LessonContent` / `Scene` / `Criterion`）、课程清单取法与
+//! 课程域 API 路由常量 / 路径构造函数。
 //! 契约与 API 参考见仓库 `docs/api-references/rust.md`。
 
+mod api;
 mod catalog;
 mod course;
 mod criterion;
 mod lesson;
 mod scene;
 
+pub use api::{
+    ROUTE_COURSE, ROUTE_COURSE_LESSONS, ROUTE_COURSES, ROUTE_CRITERIA, ROUTE_CRITERION,
+    ROUTE_LESSON, ROUTE_LESSON_CRITERIA, ROUTE_LESSON_SCENES, ROUTE_LESSONS, ROUTE_SCENE,
+    ROUTE_SCENE_CRITERIA, ROUTE_SCENES, course_lessons_path, course_path, criterion_path,
+    lesson_criteria_path, lesson_path, lesson_scenes_path, scene_criteria_path, scene_path,
+};
 pub use catalog::{
     LEVELS, LevelGroup, get_course, get_lesson, group_by_level, lesson_slug, lessons_of,
     parse_courses,
