@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-alpha.5] - 2026-12-15
+
+### Changed
+
+- `ContentGate` 改用社区库 `swr` 实现：装载、失败重试、缓存与请求去重交给 SWR，移除自写的三段式状态机
+- `ContentGateProps` 改为 `queryKey` / `fetcher` / `fallbackData`，子节点支持渲染函数读取数据
+
 ## [0.1.0-alpha.4] - 2026-12-15
 
 ### Changed
