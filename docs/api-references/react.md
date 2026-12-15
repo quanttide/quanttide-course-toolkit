@@ -13,7 +13,7 @@ npm install react-quanttide-course react
 | 符号 | 说明 |
 |------|------|
 | `ContentGate` | 内容闸门：基于 `swr` 的加载中 / 失败可重试 / 就绪三段式，缓存与去重由 SWR 负责 |
-| `LessonContentView` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与验收；正文由 `react-markdown` + `remark-gfm` 渲染 |
+| `LessonContentView` | 课时内容展示：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与验收；正文由 `react-markdown` + `remark-gfm` 渲染 |
 
 类型：`ContentGateProps`、`LessonContentViewProps`。
 

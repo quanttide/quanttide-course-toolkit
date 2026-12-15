@@ -1,4 +1,4 @@
-// 课时播放器：按课程云的课时内容（LessonContent / Scene / Criterion）渲染分步正文与验收。
+// 课时内容展示：按课程云的课时内容（LessonContent / Scene / Criterion）渲染分步正文与验收。
 // 一次只出现一个场景，走完最后一步进入课时验收；样式由使用方提供的类名承载。
 import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
