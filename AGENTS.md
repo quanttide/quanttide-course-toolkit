@@ -23,7 +23,8 @@ quanttide-course-toolkit/
 │   ├── python/     # Python SDK
 │   ├── dart/       # Dart SDK
 │   ├── typescript/ # TypeScript SDK（零框架依赖）
-│   └── react/      # React 绑定（共用展示组件，依赖 TypeScript 核心包）
+│   ├── react/      # React 绑定（共用展示组件，依赖 TypeScript 核心包）
+│   └── rust/       # Rust SDK
 └── tests/        # 跨语言契约测试与共享标本
 ```
 

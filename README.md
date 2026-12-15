@@ -14,6 +14,7 @@ quanttide-course-toolkit/
 │   ├── python/        # Python SDK
 │   ├── dart/          # Dart SDK
 │   ├── typescript/    # TypeScript SDK（npm 包 quanttide-course）
+│   ├── rust/          # Rust SDK（crate 包 quanttide-course）
 │   └── react/         # React 绑定（npm 包 react-quanttide-course）
 └── tests/             # 跨语言契约测试与共享标本
 ```
