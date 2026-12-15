@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.0] - 2026-12-15
+
+### Changed
+
+- 定稿首个正式版：`ContentGate` 与 `LessonContentView` 作为两个 Lite 共用的课程展示组件稳定
+- 两个 Lite 由 `0.1.0-beta.1` 切换至本正式版
+
+### Fixed
+
+- `LessonContentView` 切换课时时重置步骤，不再沿用上一课的 `step`
+
 ## [0.1.0-beta.1] - 2026-12-15
 
 ### Changed

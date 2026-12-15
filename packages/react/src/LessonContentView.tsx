@@ -11,7 +11,12 @@ export interface LessonContentViewProps {
   criteria: Criterion[]
 }
 
-export function LessonContentView({ lesson, scenes, criteria }: LessonContentViewProps) {
+export function LessonContentView(props: LessonContentViewProps) {
+  // 课时切换时重挂内部组件，避免沿用上一课的步骤状态
+  return <LessonContentViewBody key={props.lesson.id} {...props} />
+}
+
+function LessonContentViewBody({ lesson, scenes, criteria }: LessonContentViewProps) {
   const [step, setStep] = useState(0)
 
   const criteriaById = new Map(criteria.map((item) => [item.id, item]))

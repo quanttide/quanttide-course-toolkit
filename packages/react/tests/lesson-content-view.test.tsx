@@ -57,6 +57,27 @@ describe('LessonContentView', () => {
     expect(screen.queryByText('第二步')).toBeNull()
   })
 
+  it('切换课时时回到第一步，不沿用上一课的步骤状态', () => {
+    const { rerender } = render(<LessonContentView lesson={lesson} scenes={scenes} criteria={criteria} />)
+
+    fireEvent.click(screen.getByRole('button', { name: /做完这一步，下一步/ }))
+    expect(screen.getByText('第二步')).toBeTruthy()
+
+    const nextLesson: LessonContent = { ...lesson, id: 'lesson-2', title: '第二课' }
+    const nextScenes: Scene[] = [
+      { ...scenes[0], id: 'scene-3', lessonId: 'lesson-2', title: '新一课第一步', slug: 'step-1', sortOrder: 1 },
+    ]
+    const nextCriteria: Criterion[] = [
+      { id: 'cri-lesson-2', lessonId: 'lesson-2', title: '新一课验收', description: '' },
+    ]
+
+    rerender(<LessonContentView lesson={nextLesson} scenes={nextScenes} criteria={nextCriteria} />)
+
+    expect(screen.getByRole('heading', { level: 1, name: '第二课' })).toBeTruthy()
+    expect(screen.getByText('新一课第一步')).toBeTruthy()
+    expect(screen.getByText('第 1 / 1 步')).toBeTruthy()
+  })
+
   it('走完场景进入验收，并能回退和重看', () => {
     render(<LessonContentView lesson={lesson} scenes={scenes} criteria={criteria} />)
 

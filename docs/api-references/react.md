@@ -1,6 +1,6 @@
 # React API 参考
 
-npm 包 `react-quanttide-course`，当前版本 `0.1.0-beta.1`（beta）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
+npm 包 `react-quanttide-course`，当前版本 `0.1.0`（正式版）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
 
 本包只放课程领域两个 Lite 共用的 React 展示组件；领域模型、清单取法与课程服务客户端在核心包 [`quanttide-course`](./typescript.md)。只有一个使用方需要的页面结构、路由和 CSS 留在使用方。
 
@@ -56,6 +56,8 @@ import { LessonContentView } from 'react-quanttide-course'
 
 一次只渲染一个场景：视频、Markdown 正文、操作步骤、验证提示、救援方案、场景验收；走完所有场景后进入课时验收（课时级验收标准、判定方式、未通过处置），可回退与重看。
 
+本版按场景顺序线性步进，暂不渲染 `Scene.choices` 分支选项。
+
 Markdown 正文由 `react-markdown` 渲染，GFM 语法（表格、删除线、任务列表）由 `remark-gfm` 支持；不自实现渲染器。
 
 组件只输出类名，不内联样式；页面结构、路由与 CSS 由使用方提供。
@@ -64,4 +66,4 @@ Markdown 正文由 `react-markdown` 渲染，GFM 语法（表格、删除线、�
 
 npm 版本不带 `v` 前缀；发布 tag 为 `react/vX.Y.Z`。依赖 `quanttide-course` 的版本随核心包升级同改。
 
-当前 `0.1.0-beta.1`。
+当前 `0.1.0`。

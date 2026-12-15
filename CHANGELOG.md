@@ -12,7 +12,7 @@
 
 ## 未发布
 
-- 新增 TypeScript 核心包 `packages/typescript`（npm 包 `quanttide-course`，当前 `0.1.0`）与 React 绑定包 `packages/react`（npm 包 `react-quanttide-course`，当前 `0.1.0-beta.1`），遵循 quanttide-auth 惯例初始化；核心包只包含课程云模型（Course / Lesson / LessonContent / Scene / Criterion）、清单取法、`CourseClient` 与 `loadCourseList`；含发布工作流 `release-typescript.yml` / `release-react.yml`
+- 新增 TypeScript 核心包 `packages/typescript`（npm 包 `quanttide-course`，当前 `0.1.0`）与 React 绑定包 `packages/react`（npm 包 `react-quanttide-course`，当前 `0.1.0`），遵循 quanttide-auth 惯例初始化；核心包只包含课程云模型（Course / Lesson / LessonContent / Scene / Criterion）、清单取法、`CourseClient` 与 `loadCourseList`；含发布工作流 `release-typescript.yml` / `release-react.yml`
 - 跨语言契约：`Scene.videoUrl` 改为可选（Schema/Go/TypeScript 同步）；明确 `Scene.criteria` / 课时级 `criteria` 为 Criterion 实体 ID 引用
 - 模型补内容承载：Scene 加 body（正文）/ fallback（救援方案）/ sortOrder（场景顺序），Lesson 加 method / onFail（课时验收配置）；契约 Schema + Fixture 同步，三语言包跟进
 
@@ -21,4 +21,5 @@
 
 ## 历史
 
+- 2026-12-15：TypeScript 核心包与 React 绑定包定稿 `0.1.0`
 - 2026-08-26：初始化项目结构；新增 Go SDK 包（packages/go）
