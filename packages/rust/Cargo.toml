@@ -1,6 +1,6 @@
 [package]
 name = "quanttide-course"
-version = "0.0.0"
+version = "0.1.0-alpha.1"
 edition = "2024"
 description = "课程研发领域 Rust 语言工具包"
 license = "CC-BY-4.0"
@@ -13,5 +13,6 @@ categories = ["development-tools"]
 name = "quanttide_course"
 path = "src/lib.rs"
 
-[dev-dependencies]
+[dependencies]
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"

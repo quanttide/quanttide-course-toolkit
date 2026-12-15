@@ -9,9 +9,15 @@ packages/rust/
 ├── Cargo.toml      # Rust 包配置
 ├── README.md       # 项目说明
 ├── src/
-│   └── lib.rs      # 库入口
+│   ├── lib.rs      # 库入口与导出
+│   ├── course.rs   # Course
+│   ├── lesson.rs   # Lesson / LessonContent
+│   ├── scene.rs    # Scene / Step / Choice / Fallback
+│   ├── criterion.rs # Criterion
+│   └── catalog.rs  # 课程清单取法与 LEVELS
 └── tests/
-    └── package.rs  # 集成测试
+    ├── contract.rs # 契约测试
+    └── package.rs  # 集成冒烟
 ```
 
 ## 事实源

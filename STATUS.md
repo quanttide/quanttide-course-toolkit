@@ -14,6 +14,7 @@
 | `packages/react` | npm `react-quanttide-course` | `0.1.0` | `react/v0.1.0` | 已定稿；`ContentGate` / `LessonContentView`，课程云 Lite 与课堂 Lite 共用 |
 | `packages/dart` | pub.dev `quanttide_course` | `0.2.0` | `dart/v0.2.0`（此前 `alpha.1` / `alpha.2` / `beta.1`，旧版 `dart/v0.1.0`、`dart/v0.1.1`） | 已定稿；Lesson 体系模型、`LessonContent` 与课程清单取法，两个 Studio 接入验证 |
 | `packages/python` | PyPI `quanttide-course` | `0.1.0-alpha.1` | 未发布 | 版本基线 `0.1.0-alpha.1`，暂时不动；无 tag / Release / 发布工作流；无外部引用 |
+| `packages/rust` | crates.io `quanttide-course` | `0.1.0-alpha.1` | 未发布 | Lesson 体系课程云模型与课程清单取法；发布工作流 `release-rust.yml` 已就绪，待配置 crates.io 令牌 |
 
 ## 跨语言契约
 
@@ -22,6 +23,7 @@
 - TypeScript / React：`npm test`、`npm run typecheck`、`npm run build` 通过
 - Python：`uv run pytest` 4 项通过
 - Dart：`dart test` 8 项通过
+- Rust：`cargo test` 9 项通过（`cargo fmt --check`、`cargo clippy -D warnings` 通过）
 
 ## 消费者引用
 
@@ -29,6 +31,7 @@
 - `react-quanttide-course`（npm）：`apps/qtcloud-course/src/lite`、`apps/qtclass/src/lite` 已用 `0.1.0`（`LessonContentView` / `ContentGate`）
 - `quanttide_course`（pub.dev）：`apps/qtclass/src/studio` 已用 `^0.2.0`（课时内容页读 `/content` 的 `LessonContent / Scene / Criterion`）；`apps/qtcloud-course/src/studio` 已用 `^0.2.0`（课时 `index.json` → 课程云结构预览）
 - `quanttide-course`（PyPI）：无引用
+- `quanttide-course`（crates.io）：尚无消费方调用
 
 ## 决策与待收口
 
