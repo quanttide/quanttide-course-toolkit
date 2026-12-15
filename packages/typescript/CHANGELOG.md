@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0] - 2026-12-15
+
+### Changed
+
+- 课程云 TypeScript SDK 定稿首个正式版：`Course / Lesson / LessonContent / Scene / Criterion` 四实体模型与 `CourseClient`、课程清单取法稳定
+- 两个 Lite 由 `0.1.0-rc.5` 切换至本正式版
+
 ## [0.1.0-rc.5] - 2026-12-15
 
 ### Changed

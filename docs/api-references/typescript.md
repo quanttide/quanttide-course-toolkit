@@ -1,6 +1,6 @@
 # TypeScript API 参考
 
-npm 包 `quanttide-course`，当前版本 `0.1.0-rc.5`（候选版，待确认）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
+npm 包 `quanttide-course`，当前版本 `0.1.0`（正式版）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
 
 本包覆盖课程云的四个核心实体——课程 `Course`、课时 `Lesson` / `LessonContent`、场景 `Scene`、验收标准 `Criterion`——以及课程清单取法与课程服务客户端。
 
@@ -239,6 +239,6 @@ const [detail, scenes, criteria] = lesson?.id
 
 ## 版本与发布
 
-npm 版本不带 `v` 前缀；发布 tag 为 `typescript/vX.Y.Z`。版本节奏：从 `0.1.0-alpha.1` 起进入 qtcloud-course，问题按 alpha 递增；完成后升 `0.1.0-beta.1` 进入 qtclass 实施；通过后发 `0.1.0-rc.1`；正式版前审查修订为 `0.1.0-rc.2`；按领域边界修订为 `0.1.0-rc.3`；按实体拆分模块修订为 `0.1.0-rc.4`；`LessonDetail` 更名为 `LessonContent` 修订为 `0.1.0-rc.5`；本参考文档确认后再发正式版。
+npm 版本不带 `v` 前缀；发布 tag 为 `typescript/vX.Y.Z`。版本节奏：从 `0.1.0-alpha.1` 起进入 qtcloud-course，问题按 alpha 递增；完成后升 `0.1.0-beta.1` 进入 qtclass 实施；通过后发 `0.1.0-rc.1`；正式版前审查修订为 `0.1.0-rc.2`；按领域边界修订为 `0.1.0-rc.3`；按实体拆分模块修订为 `0.1.0-rc.4`；`LessonDetail` 更名为 `LessonContent` 修订为 `0.1.0-rc.5`；本参考文档确认后发正式版。
 
-当前 `0.1.0-rc.5`，本文件待确认后随正式版定稿。
+当前 `0.1.0`，本文件随正式版定稿。

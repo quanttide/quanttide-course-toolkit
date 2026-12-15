@@ -55,7 +55,7 @@ npm run build
 
 推送 `typescript/vX.Y.Z` tag 触发 `.github/workflows/release-typescript.yml`（质量门校验 tag ↔ `package.json` ↔ CHANGELOG，再发布）。
 
-当前版本 `0.1.0-rc.5`，待 `docs/api-references/typescript.md` 确认后发正式版。
+当前版本 `0.1.0`，课程云 SDK 首个正式版。
 
 ## 许可
 
