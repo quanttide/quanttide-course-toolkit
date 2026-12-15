@@ -1,12 +1,12 @@
 # Rust API 参考
 
-crates.io 包 `quanttide-course`（`lib` 名 `quanttide_course`），当前版本 `0.1.0-alpha.2`（预发布）。入口 `src/lib.rs`。
+crates.io 包 `quanttide-course`（`lib` 名 `quanttide_course`），当前版本 `0.1.0`（正式版）。入口 `src/lib.rs`。
 
 本包是课程云 Rust 绑定，只承载**课程云**事实源模型：课程 `Course`、课时 `Lesson` / `LessonContent`、场景 `Scene`、验收标准 `Criterion`。学习云（班级、报名、学员进度）、众包（任务）与课堂展示投影不在本包范围。
 
 ```toml
 [dependencies]
-quanttide-course = "0.1.0-alpha.2"
+quanttide-course = "0.1.0"
 serde_json = "1"
 ```
 
@@ -239,6 +239,6 @@ let criteria: Vec<Criterion> = serde_json::from_value(raw_criteria)?;
 
 ## 版本与发布
 
-crate 版本不带 `v` 前缀；发布 tag 为 `rust/vX.Y.Z`。版本节奏与 TypeScript / React / Dart 先例一致：从 `0.1.0-alpha.1` 起迭代（alpha → beta → rc → 正式版）。
+crate 版本不带 `v` 前缀；发布 tag 为 `rust/vX.Y.Z`。首个课程云 Lesson 体系版本经 `0.1.0-alpha.1`、`0.1.0-alpha.2` 两个预发布后，在 `0.1.0` 定稿。
 
-当前 `0.1.0-alpha.2`（预发布）。
+当前 `0.1.0`（正式版）。

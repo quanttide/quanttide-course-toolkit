@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
+### Changed
+
+- 定稿首个课程云 Lesson 体系正式版：`Course / Lesson / LessonContent / Scene / Criterion` 模型、课程清单取法、API 路由常量与路径构造函数稳定
+- `qtcloud-course` CLI 与 `qtclass` CLI 接入验证通过；crates.io 从 alpha 预发布切到正式版
+
 ## [0.1.0-alpha.2] - 2026-12-15
 
 ### Added

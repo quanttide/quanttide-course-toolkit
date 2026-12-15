@@ -1,6 +1,6 @@
 [package]
 name = "quanttide-course"
-version = "0.1.0-alpha.2"
+version = "0.1.0"
 edition = "2024"
 description = "课程研发领域 Rust 语言工具包"
 license = "CC-BY-4.0"

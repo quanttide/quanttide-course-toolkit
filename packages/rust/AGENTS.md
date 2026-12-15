@@ -10,12 +10,14 @@ packages/rust/
 ├── README.md       # 项目说明
 ├── src/
 │   ├── lib.rs      # 库入口与导出
+│   ├── api.rs      # 课程域 API 路由常量与路径构造函数
 │   ├── course.rs   # Course
 │   ├── lesson.rs   # Lesson / LessonContent
 │   ├── scene.rs    # Scene / Step / Choice / Fallback
 │   ├── criterion.rs # Criterion
 │   └── catalog.rs  # 课程清单取法与 LEVELS
 └── tests/
+    ├── api.rs      # 路由规格测试
     ├── contract.rs # 契约测试
     └── package.rs  # 集成冒烟
 ```

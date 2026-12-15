@@ -2,7 +2,7 @@
 
 课程研发领域 Rust 语言工具包：课程云事实源模型的 Rust 绑定。
 
-只承载课程云模型——`Course`、`Lesson`、`LessonContent`、`Scene`、`Criterion`（含 `Step` / `Choice` / `Fallback`）以及课程清单取法；学习云、众包与课堂展示投影不在本包范围。
+只承载课程云模型——`Course`、`Lesson`、`LessonContent`、`Scene`、`Criterion`（含 `Step` / `Choice` / `Fallback`）、课程清单取法与 API 路由路径；学习云、众包与课堂展示投影不在本包范围。
 
 ## 安装
 
@@ -10,7 +10,7 @@
 
 ```toml
 [dependencies]
-quanttide-course = "0.1.0-alpha.2"
+quanttide-course = "0.1.0"
 ```
 
 ## 使用
