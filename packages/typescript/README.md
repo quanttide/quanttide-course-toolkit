@@ -36,7 +36,7 @@ const criteria = await client.fetchCriteria(lessonId);
 |------|------|
 | 常量 | `LEVELS` |
 | 类型别名 | `CourseId`、`CourseKey`、`LessonId`、`CriterionId`、`Level` |
-| 模型 | `Course`、`Lesson`、`LessonDetail`、`Scene`、`Criterion`、`Fallback`、`Step`、`Choice`、`LevelGroup`、`CourseList` |
+| 模型 | `Course`、`Lesson`、`LessonContent`、`Scene`、`Criterion`、`Fallback`、`Step`、`Choice`、`LevelGroup`、`CourseList` |
 | 函数 | `allCourses`、`lessonsOf`、`groupByLevel`、`getCourse`、`getLesson`、`lessonSlug`、`loadCourseList`、`parseCourseList` |
 | 客户端 | `CourseClient`、`CourseClientOptions` |
 
@@ -55,7 +55,7 @@ npm run build
 
 推送 `typescript/vX.Y.Z` tag 触发 `.github/workflows/release-typescript.yml`（质量门校验 tag ↔ `package.json` ↔ CHANGELOG，再发布）。
 
-当前版本 `0.1.0-rc.4`，待 `docs/api-references/typescript.md` 确认后发正式版。
+当前版本 `0.1.0-rc.5`，待 `docs/api-references/typescript.md` 确认后发正式版。
 
 ## 许可
 

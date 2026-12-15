@@ -1,5 +1,5 @@
-// 课时领域模型：课程清单里的 Lesson 与课程服务里的 LessonDetail 是两种读法，
-// 前者用于课程页目录，后者带正文与验收配置。
+// 课时领域模型：课程清单里的 Lesson 与课程服务里的 LessonContent 是两种读法，
+// 前者用于课程页目录，后者是带正文与验收配置的课时内容。
 import type { CourseId } from '../course/models.js'
 import type { CriterionId } from '../criterion/models.js'
 
@@ -18,8 +18,8 @@ export interface Lesson {
   content: string
 }
 
-/** 课程服务返回的课时详情实体：与清单里的 Lesson 是两回事，带正文配置与验收配置 */
-export interface LessonDetail {
+/** 课程服务返回的课时内容实体：与清单里的 Lesson 是两回事，带正文与验收配置 */
+export interface LessonContent {
   id: LessonId
   /** 所属课程 ID（课程云 Course.id） */
   courseId: CourseId

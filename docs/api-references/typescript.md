@@ -1,8 +1,8 @@
 # TypeScript API 参考
 
-npm 包 `quanttide-course`，当前版本 `0.1.0-rc.4`（候选版，待确认）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
+npm 包 `quanttide-course`，当前版本 `0.1.0-rc.5`（候选版，待确认）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
 
-本包覆盖课程云的四个核心实体——课程 `Course`、课时 `Lesson` / `LessonDetail`、场景 `Scene`、验收标准 `Criterion`——以及课程清单取法与课程服务客户端。
+本包覆盖课程云的四个核心实体——课程 `Course`、课时 `Lesson` / `LessonContent`、场景 `Scene`、验收标准 `Criterion`——以及课程清单取法与课程服务客户端。
 
 ```bash
 npm install quanttide-course
@@ -33,7 +33,7 @@ src/
 │   ├── catalog.ts       # 课程清单取法
 │   └── client.ts        # CourseClient（课程服务客户端）
 ├── lesson/
-│   ├── models.ts        # Lesson、LessonDetail
+│   ├── models.ts        # Lesson、LessonContent
 │   └── catalog.ts       # 课时清单取法
 ├── scene/
 │   └── models.ts        # Scene、Step、Choice、Fallback
@@ -47,7 +47,7 @@ src/
 
 类：`CourseClient`。
 
-类型：`CourseId`、`CourseKey`、`LessonId`、`CriterionId`、`Level`、`Course`、`Lesson`、`LessonDetail`、`Scene`、`Criterion`、`Fallback`、`Step`、`Choice`、`LevelGroup`、`CourseList`、`CourseClientOptions`。
+类型：`CourseId`、`CourseKey`、`LessonId`、`CriterionId`、`Level`、`Course`、`Lesson`、`LessonContent`、`Scene`、`Criterion`、`Fallback`、`Step`、`Choice`、`LevelGroup`、`CourseList`、`CourseClientOptions`。
 
 函数：`allCourses`、`lessonsOf`、`groupByLevel`、`getCourse`、`getLesson`、`lessonSlug`、`loadCourseList`、`parseCourseList`。
 
@@ -90,7 +90,7 @@ interface CourseList {
 
 ### 课时
 
-`Lesson` 是清单里的课时条目，`LessonDetail` 是课程服务返回的课时详情，两者不是同一种读法。
+`Lesson` 是清单里的课时条目，`LessonContent` 是课程服务返回的课时内容，两者不是同一种读法。
 
 ```ts
 interface Lesson {
@@ -100,7 +100,7 @@ interface Lesson {
   content: string      // 课件路径，相对课程仓 profile 目录
 }
 
-interface LessonDetail {
+interface LessonContent {
   id: LessonId
   courseId: CourseId
   title: string
@@ -196,7 +196,7 @@ interface CourseClientOptions {
 
 class CourseClient {
   constructor(options?: CourseClientOptions)
-  fetchLesson(lessonId: string): Promise<LessonDetail>
+  fetchLesson(lessonId: string): Promise<LessonContent>
   fetchScenes(lessonId: string): Promise<Scene[]>
   fetchCriteria(lessonId: string): Promise<Criterion[]>
 }
@@ -206,7 +206,7 @@ class CourseClient {
 
 | 方法 | 端点 | 说明 |
 |------|------|------|
-| `fetchLesson` | `GET /lessons/{id}` | 课时详情；不存在时抛错，由调用方展示错误或按业务决定是否回退成品课件 |
+| `fetchLesson` | `GET /lessons/{id}` | 课时内容；不存在时抛错，由调用方展示错误或按业务决定是否回退成品课件 |
 | `fetchScenes` | `GET /lessons/{id}/scenes` | 课时下的场景，服务端已按 `sortOrder` 升序 |
 | `fetchCriteria` | `GET /lessons/{id}/criteria` | 课时级 + 场景级验收标准 |
 
@@ -239,6 +239,6 @@ const [detail, scenes, criteria] = lesson?.id
 
 ## 版本与发布
 
-npm 版本不带 `v` 前缀；发布 tag 为 `typescript/vX.Y.Z`。版本节奏：从 `0.1.0-alpha.1` 起进入 qtcloud-course，问题按 alpha 递增；完成后升 `0.1.0-beta.1` 进入 qtclass 实施；通过后发 `0.1.0-rc.1`；正式版前审查修订为 `0.1.0-rc.2`；按领域边界修订为 `0.1.0-rc.3`；按实体拆分模块修订为 `0.1.0-rc.4`；本参考文档确认后再发正式版。
+npm 版本不带 `v` 前缀；发布 tag 为 `typescript/vX.Y.Z`。版本节奏：从 `0.1.0-alpha.1` 起进入 qtcloud-course，问题按 alpha 递增；完成后升 `0.1.0-beta.1` 进入 qtclass 实施；通过后发 `0.1.0-rc.1`；正式版前审查修订为 `0.1.0-rc.2`；按领域边界修订为 `0.1.0-rc.3`；按实体拆分模块修订为 `0.1.0-rc.4`；`LessonDetail` 更名为 `LessonContent` 修订为 `0.1.0-rc.5`；本参考文档确认后再发正式版。
 
-当前 `0.1.0-rc.4`，本文件待确认后随正式版定稿。
+当前 `0.1.0-rc.5`，本文件待确认后随正式版定稿。

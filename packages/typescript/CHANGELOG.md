@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.0-rc.5] - 2026-12-15
+
+### Changed
+
+- `LessonDetail` 更名为 `LessonContent`（课时内容），导出、模型与 API 参考同步；公开导出符号随之变更
+
 ## [0.1.0-rc.4] - 2026-12-15
 
 ### Changed
