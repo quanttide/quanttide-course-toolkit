@@ -22,5 +22,5 @@
 
 ## 历史
 
-- 2026-12-15：TypeScript 核心包与 React 绑定包定稿 `0.1.0`
+- 2026-12-15：TypeScript 核心包与 React 绑定包定稿 `0.1.0`；Dart SDK 定稿 `0.2.0`
 - 2026-08-26：初始化项目结构；新增 Go SDK 包（packages/go）

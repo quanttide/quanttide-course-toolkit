@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### Changed
+
+- 定稿首个课程云 Lesson 体系正式版：`Course / Lesson / LessonContent / Scene / Criterion` 模型、课程清单取法与契约测试稳定
+- qtclass Studio 与课程云 Studio 接入验证通过；线上从旧 Lecture 体系 `0.1.x` 升级到 `0.2.0`
+
 ## [0.2.0-beta.1] - 2026-12-15
 
 ### Changed

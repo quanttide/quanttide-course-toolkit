@@ -8,7 +8,7 @@
 
 ```yaml
 dependencies:
-  quanttide_course: ^0.2.0-beta.1
+  quanttide_course: ^0.2.0
 ```
 
 ## 使用

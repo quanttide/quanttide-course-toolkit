@@ -1,6 +1,6 @@
 name: quanttide_course
 description: 量潮课程研发 Dart SDK：课程云 Course / Lesson / LessonContent / Scene / Criterion 模型与课程清单取法
-version: 0.2.0-beta.1
+version: 0.2.0
 homepage: https://github.com/quanttide/quanttide-course-toolkit
 repository: https://github.com/quanttide/quanttide-course-toolkit
 
