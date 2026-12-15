@@ -5,13 +5,13 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Criterion, LessonContent, Scene } from 'quanttide-course'
 
-export interface LessonPlayerProps {
+export interface LessonContentViewProps {
   lesson: LessonContent
   scenes: Scene[]
   criteria: Criterion[]
 }
 
-export function LessonPlayer({ lesson, scenes, criteria }: LessonPlayerProps) {
+export function LessonContentView({ lesson, scenes, criteria }: LessonContentViewProps) {
   const [step, setStep] = useState(0)
 
   const criteriaById = new Map(criteria.map((item) => [item.id, item]))

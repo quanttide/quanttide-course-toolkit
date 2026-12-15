@@ -1,6 +1,6 @@
 # React API 参考
 
-npm 包 `react-quanttide-course`，当前版本 `0.1.0-alpha.5`（alpha）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
+npm 包 `react-quanttide-course`，当前版本 `0.1.0-beta.1`（beta）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
 
 本包只放课程领域两个 Lite 共用的 React 展示组件；领域模型、清单取法与课程服务客户端在核心包 [`quanttide-course`](./typescript.md)。只有一个使用方需要的页面结构、路由和 CSS 留在使用方。
 
@@ -13,9 +13,9 @@ npm install react-quanttide-course react
 | 符号 | 说明 |
 |------|------|
 | `ContentGate` | 内容闸门：基于 `swr` 的加载中 / 失败可重试 / 就绪三段式，缓存与去重由 SWR 负责 |
-| `LessonPlayer` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与验收；正文由 `react-markdown` + `remark-gfm` 渲染 |
+| `LessonContentView` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与验收；正文由 `react-markdown` + `remark-gfm` 渲染 |
 
-类型：`ContentGateProps`、`LessonPlayerProps`。
+类型：`ContentGateProps`、`LessonContentViewProps`。
 
 ## 组件
 
@@ -40,12 +40,12 @@ import { ContentGate } from 'react-quanttide-course'
 | `errorMessage` | `(error: unknown) => string` | 失败文案转换；缺省取 `Error.message`，再兜底通用文案 |
 | `children` | `ReactNode \| ((data: T) => ReactNode)` | 就绪后的内容 |
 
-### LessonPlayer
+### LessonContentView
 
 ```tsx
-import { LessonPlayer } from 'react-quanttide-course'
+import { LessonContentView } from 'react-quanttide-course'
 
-<LessonPlayer lesson={lesson} scenes={scenes} criteria={criteria} />
+<LessonContentView lesson={lesson} scenes={scenes} criteria={criteria} />
 ```
 
 | 属性 | 类型 | 说明 |
@@ -64,4 +64,4 @@ Markdown 正文由 `react-markdown` 渲染，GFM 语法（表格、删除线、�
 
 npm 版本不带 `v` 前缀；发布 tag 为 `react/vX.Y.Z`。依赖 `quanttide-course` 的版本随核心包升级同改。
 
-当前 `0.1.0-alpha.5`。
+当前 `0.1.0-beta.1`。

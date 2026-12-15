@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { Criterion, LessonContent, Scene } from 'quanttide-course'
-import { LessonPlayer } from '../src/index'
+import { LessonContentView } from '../src/index'
 
 afterEach(cleanup)
 
@@ -42,9 +42,9 @@ const criteria: Criterion[] = [
   { id: 'cri-lesson', lessonId: 'lesson-1', title: '交出草稿', description: '' },
 ]
 
-describe('LessonPlayer', () => {
+describe('LessonContentView', () => {
   it('首屏只显示第一个场景，并给出进度与步进按钮', () => {
-    render(<LessonPlayer lesson={lesson} scenes={scenes} criteria={criteria} />)
+    render(<LessonContentView lesson={lesson} scenes={scenes} criteria={criteria} />)
 
     expect(screen.getByRole('heading', { level: 1, name: '第一课' })).toBeTruthy()
     expect(screen.getByText('第一步')).toBeTruthy()
@@ -58,7 +58,7 @@ describe('LessonPlayer', () => {
   })
 
   it('走完场景进入验收，并能回退和重看', () => {
-    render(<LessonPlayer lesson={lesson} scenes={scenes} criteria={criteria} />)
+    render(<LessonContentView lesson={lesson} scenes={scenes} criteria={criteria} />)
 
     fireEvent.click(screen.getByRole('button', { name: /做完这一步，下一步/ }))
     expect(screen.getByText('第二步')).toBeTruthy()
