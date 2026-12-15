@@ -1,5 +1,11 @@
 # Changelog
 
+## [go/v0.1.0] - 2026-12-15
+
+### Changed
+
+- **定版稳定版**：内容与 `beta.1` 相同，不再带破坏性预发布标记；`Course` / `Lesson` / `Scene` / `Criterion` 与路由契约作为 qtcloud-course 与 qtclass 统一模型基线
+
 ## [go/v0.1.0-beta.1] - 2026-12-13
 
 ### Changed （破坏性）
