@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.0-alpha.2] - 2026-12-15
+
+### Added
+
+- `LessonContent`：课程服务返回的课时内容实体（正文描述、排序、状态、验收方式与课时级验收标准 ID）
+- 课程清单取法：`levels`、`parseCourses`（两张表按 `courseId` 挂课时）、`groupByLevel`、`getCourse`、`lessonsOf`、`lessonSlug`、`getLesson`
+- 契约测试补 `LessonContent` 与课程清单用例
+
 ## [0.2.0-alpha.1] - 2026-12-15
 
 ### Changed

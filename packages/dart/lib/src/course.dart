@@ -4,6 +4,9 @@
 /// qtcloud-course 服务端为准。JSON key 与 camelCase 标签一一对应。
 library;
 
+/// 课程四段的先后顺序。
+const List<String> levels = ['通识', '学科', '领域', '职业'];
+
 /// 解析 Map 字段的窄化辅助。
 T _require<T>(Map<String, dynamic> json, String key) => json[key] as T;
 
@@ -41,6 +44,57 @@ class Lesson {
         'id': id,
         'courseId': courseId,
         'content': content,
+      });
+}
+
+class LessonContent {
+  final String id;
+  final String courseId;
+  final String title;
+  final String? description;
+  final int? sortOrder;
+  final String? status;
+  /// 课时验收的判定方式
+  final String? method;
+  /// 课时验收未通过时的处置
+  final String? onFail;
+  /// 课时级验收标准 ID 引用
+  final List<String> criteria;
+
+  const LessonContent({
+    required this.id,
+    required this.courseId,
+    required this.title,
+    this.description,
+    this.sortOrder,
+    this.status,
+    this.method,
+    this.onFail,
+    this.criteria = const [],
+  });
+
+  factory LessonContent.fromJson(Map<String, dynamic> json) => LessonContent(
+        id: _require(json, 'id'),
+        courseId: _require(json, 'courseId'),
+        title: _require(json, 'title'),
+        description: json['description'] as String?,
+        sortOrder: json['sortOrder'] as int?,
+        status: json['status'] as String?,
+        method: json['method'] as String?,
+        onFail: json['onFail'] as String?,
+        criteria: (json['criteria'] as List?)?.cast<String>() ?? const [],
+      );
+
+  Map<String, dynamic> toJson() => _compact({
+        'id': id,
+        'courseId': courseId,
+        'title': title,
+        'description': description,
+        'sortOrder': sortOrder,
+        'status': status,
+        'method': method,
+        'onFail': onFail,
+        'criteria': criteria,
       });
 }
 
@@ -239,4 +293,65 @@ class Criterion {
         'title': title,
         'description': description,
       });
+}
+
+/// 解析课程清单：`courses` 与 `lessons` 两张表，课时按 `courseId` 挂到课程上。
+List<Course> parseCourses(Object? data) {
+  if (data is! Map) {
+    throw const FormatException('课程清单格式不对');
+  }
+  final rawCourses = data['courses'];
+  final rawLessons = data['lessons'];
+  if (rawCourses is! List || rawLessons is! List) {
+    throw const FormatException('课程清单格式不对');
+  }
+  final lessons = rawLessons.map((item) {
+    if (item is! Map<String, dynamic>) {
+      throw const FormatException('课程清单格式不对');
+    }
+    return Lesson.fromJson(item);
+  }).toList();
+  return rawCourses.map((item) {
+    if (item is! Map<String, dynamic>) {
+      throw const FormatException('课程清单格式不对');
+    }
+    return Course.fromJson(item).attachLessons(lessons);
+  }).toList();
+}
+
+/// 按 [levels] 顺序分组；空段不出现。
+Map<String, List<Course>> groupByLevel(List<Course> courses) {
+  final out = <String, List<Course>>{};
+  for (final level in levels) {
+    final group = courses.where((course) => course.level == level).toList();
+    if (group.isNotEmpty) out[level] = group;
+  }
+  return out;
+}
+
+/// 按路由短名找课程；找不到返回 null。
+Course? getCourse(List<Course> courses, String name) {
+  for (final course in courses) {
+    if (course.name == name) return course;
+  }
+  return null;
+}
+
+/// 这门课的课时，按挂载顺序。
+List<Lesson> lessonsOf(Course course) => course.lessons;
+
+/// 课时落位：嵌套目录取课时目录名，平铺课件取文件名（去掉 .html）。
+String lessonSlug(String content) {
+  final parts = content.split('/');
+  return parts.length > 2
+      ? parts[parts.length - 2]
+      : parts.last.replaceFirst(RegExp(r'\.html$'), '');
+}
+
+/// 按路由里的课时 slug 找课时；找不到返回 null。
+Lesson? getLesson(List<Lesson> lessons, String slug) {
+  for (final lesson in lessons) {
+    if (lessonSlug(lesson.content) == slug) return lesson;
+  }
+  return null;
 }

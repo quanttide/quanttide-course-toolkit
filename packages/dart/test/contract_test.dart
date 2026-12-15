@@ -90,4 +90,64 @@ void main() {
     );
     expect(lessonLevel.sceneId, isNull);
   });
+
+  test('LessonContent 契约 + round-trip', () {
+    final content = LessonContent.fromJson({
+      'id': 'less-1',
+      'courseId': '4fe77a2f-a43f-4a46-a336-62c082eca754',
+      'title': '创立故事',
+      'description': '课时描述',
+      'sortOrder': 2,
+      'status': 'published',
+      'method': 'real-world',
+      'onFail': '按救援重做',
+      'criteria': ['cri-1'],
+    });
+    expect(content.title, '创立故事');
+    expect(content.sortOrder, 2);
+    expect(content.method, 'real-world');
+    expect(content.criteria, ['cri-1']);
+
+    final again = LessonContent.fromJson(content.toJson());
+    expect(again.toJson(), content.toJson());
+
+    final minimal = LessonContent(id: 'l2', courseId: 'c2', title: '标题');
+    expect(minimal.criteria, isEmpty);
+    expect(minimal.toJson().containsKey('description'), isFalse);
+  });
+
+  test('课程清单：parseCourses、分组与查找', () {
+    final courses = parseCourses({
+      'courses': [fixture('course.json')],
+      'lessons': [fixture('lesson.json')],
+    });
+    expect(courses, hasLength(1));
+    expect(courses.single.name, 'prod');
+    expect(lessonsOf(courses.single), hasLength(1));
+
+    final grouped = groupByLevel([...courses, ...courses]);
+    expect(grouped.keys.toList(), ['职业']);
+    expect(grouped['职业'], hasLength(2));
+    expect(groupByLevel([]), isEmpty);
+
+    expect(getCourse(courses, 'prod')?.title, '生产实习');
+    expect(getCourse(courses, 'missing'), isNull);
+    expect(lessonsOf(courses.single).single.title, '创立故事');
+  });
+
+  test('课时落位与按 slug 找课时', () {
+    expect(lessonSlug('prod/lesson1-story/index.html'), 'lesson1-story');
+    expect(lessonSlug('vibe-working/hello-world.html'), 'hello-world');
+
+    final lessons = [Lesson.fromJson(fixture('lesson.json'))];
+    expect(getLesson(lessons, 'lesson1-story')?.id, 'less-1');
+    expect(getLesson(lessons, 'missing'), isNull);
+  });
+
+  test('parseCourses 缺表抛 FormatException', () {
+    expect(() => parseCourses(null), throwsFormatException);
+    expect(() => parseCourses({'courses': []}), throwsFormatException);
+    expect(() => parseCourses({'lessons': []}), throwsFormatException);
+  });
+
 }

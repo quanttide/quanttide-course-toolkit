@@ -1,14 +1,12 @@
 # Dart API 参考
 
-pub.dev 包 `quanttide_course`，当前版本 `0.2.0-alpha.1`（预发布，Lesson 体系首版）。入口 `lib/quanttide_course.dart`。
+pub.dev 包 `quanttide_course`，当前版本 `0.2.0-alpha.2`（预发布）。入口 `lib/quanttide_course.dart`。
 
 本包是课程云 Dart 绑定，只承载**课程云**事实源模型：课程 `Course`、课时 `Lesson` / `LessonContent`、场景 `Scene`、验收标准 `Criterion`。学习云（班级、报名、学员进度）、众包（任务）与课堂展示投影不在本包范围。
 
-> 本文件是 `0.2.0` 系列的 API 契约。相对已发布的 `0.2.0-alpha.1`，本文件新增了 `LessonContent` 与课程清单取法；这两部分确认后随 `0.2.0-alpha.2` 发布。
-
 ```yaml
 dependencies:
-  quanttide_course: ^0.2.0-alpha.1
+  quanttide_course: ^0.2.0-alpha.2
 ```
 
 ## 领域边界
@@ -191,4 +189,4 @@ final criteria = (rawLesson['criteria'] as List<dynamic>)
 
 pub 版本不带 `v` 前缀；发布 tag 为 `dart/vX.Y.Z`。版本节奏与 TypeScript / React 先例一致：从 `0.2.0-alpha.1` 起迭代，遇到问题递增 alpha；完成后升 beta，通过后发 rc，验收后发正式版。
 
-当前 `0.2.0-alpha.1`；本文件确认后，`LessonContent` 与课程清单取法随 `0.2.0-alpha.2` 落地。
+当前 `0.2.0-alpha.2`；`LessonContent` 与课程清单取法已随本版落地。
