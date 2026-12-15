@@ -1,6 +1,6 @@
 {
   "name": "quanttide-course",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0-rc.3",
   "description": "量潮课程领域 TypeScript SDK（课程、课时、场景、验收标准与课程清单）",
   "type": "module",
   "main": "./dist/index.js",

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0-rc.3] - 2026-12-15
+
+### Changed
+
+- 收窄包边界为课程云自身模型与客户端：只保留 `Course`、`Lesson`、`LessonDetail`、`Scene`、`Criterion`、课程清单取法与 `CourseClient`，新增 `LessonId` 类型
+- 移除课堂展示、学习云与众包模型：`ClassroomCourse`、`ClassroomLesson`、`Cohort`、`Enrollment`、`Task`、`TaskProgress`、`TaskSubmission`、`Content`、`ClassroomClient`、`parseContent` 等归各自业务域，不再从课程云 SDK 导出
+- 阅读边界：课程云只负责 `Course / Lesson / Scene / Criterion`；学习云负责班级与学员进度，众包负责任务，qtclass-provider 负责课堂展示投影
+
 ## [0.1.0-rc.2] - 2026-12-15
 
 ### Changed

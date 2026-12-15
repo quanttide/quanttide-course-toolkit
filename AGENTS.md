@@ -6,7 +6,7 @@
 
 - **课程与课时的单一事实源是课程清单**：`Course` 是 `id`（UUID）、`title`、路由短名 `name`、段 `level`、`description`，课时不在课程上序列化——`Lesson` 带 `courseId`（库里的外键）、`title`、`id`（结构化正文才有）、`content`（课件路径），课程用属性 `Lessons` 按外键取。各语言包的模型与 JSON 标签必须与清单一一对应，不许自创字段或语义。
 - 领域模型当前形态：课程树三级 `Course → Lesson → Scene`，加验收标准 `Criterion`（学习云的 completion.criterion_id 直连其 ID，无本地副本/映射表）。旧 Lecture 模型已废弃。
-- 事实源边界：课程云拥有 Course / Lesson / Scene / Criterion；学习云拥有 Cohort / Enrollment / 学员任务进度与提交；qtclass-provider 只拥有课堂展示投影、示例与任务定义，课堂课程/课时通过 sourceCourseId / sourceLessonId 回指课程云。
+- 事实源边界：课程云拥有 Course / Lesson / Scene / Criterion；学习云拥有班级与学员进度；众包（crowd）拥有任务；qtclass-provider 只拥有课堂展示投影与示例。TypeScript 核心包只放课程云模型与 CourseClient，不收纳课堂/学习云/众包模型。
 - 跨语言契约测试放 `tests/`，共享标本用 `tests/fixtures/`；新增模型时同步补标本与各语言用例。
 
 ## 项目结构

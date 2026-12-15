@@ -8,6 +8,9 @@ export type CourseId = string
 /** 课程键：课程云的路由短名（Course.name），qtclass 的 course/slug 也指向它 */
 export type CourseKey = string
 
+/** 课时 ID：课程云 Lesson.id，结构化正文的课时才有 */
+export type LessonId = string
+
 /** 验收标准 ID：Criterion 实体自身 ID，学习云 completion.criterion_id 直连 */
 export type CriterionId = string
 
@@ -36,7 +39,7 @@ export interface Lesson {
   /** 课时标题，课程页列表与课时页页眉用 */
   title: string
   /** 课程服务里的课时 ID；只有结构化正文的课时才有，成品课件课时没有 */
-  id?: string
+  id?: LessonId
   /** 所属课程的 ID（库里的外键） */
   courseId: CourseId
   /** 课件路径，相对课程仓的 profile 目录 */
@@ -77,7 +80,7 @@ export interface Choice {
 
 /** 课程服务返回的课时详情实体：与清单里的 Lesson 是两回事，带正文配置与验收配置 */
 export interface LessonDetail {
-  id: string
+  id: LessonId
   /** 所属课程 ID（课程云 Course.id） */
   courseId: CourseId
   title: string
@@ -96,7 +99,7 @@ export interface LessonDetail {
 export interface Scene {
   id: string
   /** 所属课时 */
-  lessonId: string
+  lessonId: LessonId
   /** 场景标题 */
   title?: string
   slug: string
@@ -122,7 +125,7 @@ export interface Scene {
 export interface Criterion {
   id: CriterionId
   /** 所属课时 */
-  lessonId: string
+  lessonId: LessonId
   /** 所属场景（场景级验收标准；空表示课时级） */
   sceneId?: string
   /** 标准名称（人类可读，用于展示与检索） */
