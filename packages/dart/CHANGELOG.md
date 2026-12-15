@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.0-beta.1] - 2026-12-15
+
+### Changed
+
+- 升 `0.2.0-beta.1`：API 参考定稿（`docs/api-references/dart.md`），补齐包 README
+- 进入 qtclass Studio 验证：课时内容页经 `/content` v3 使用 `LessonContent / Scene / Criterion`
+
 ## [0.2.0-alpha.2] - 2026-12-15
 
 ### Added

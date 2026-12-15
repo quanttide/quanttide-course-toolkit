@@ -12,7 +12,7 @@
 | `packages/go` | Go 模块 | `0.1.0` | `go/v0.1.0`（别名 `packages/go/v0.1.0`） | 已定稿；Lesson 体系，契约测试通过 |
 | `packages/typescript` | npm `quanttide-course` | `0.1.0` | `typescript/v0.1.0` | 已定稿；课程云 `Course / Lesson / LessonContent / Scene / Criterion`、清单取法与 `CourseClient` |
 | `packages/react` | npm `react-quanttide-course` | `0.1.0` | `react/v0.1.0` | 已定稿；`ContentGate` / `LessonContentView`，课程云 Lite 与课堂 Lite 共用 |
-| `packages/dart` | pub.dev `quanttide_course` | `0.2.0-alpha.2` | `dart/v0.2.0-alpha.1`、`dart/v0.2.0-alpha.2`（旧版 `dart/v0.1.0`、`dart/v0.1.1`） | 按先例迭代 Lesson 体系：已补 `LessonContent` 与课程清单取法；旧 `0.1.1` 仍在线上 |
+| `packages/dart` | pub.dev `quanttide_course` | `0.2.0-beta.1` | `dart/v0.2.0-beta.1`（此前 `alpha.1` / `alpha.2`，旧版 `dart/v0.1.0`、`dart/v0.1.1`） | 按先例迭代 Lesson 体系；进入 qtclass Studio 验证；旧 `0.1.1` 仍在线上 |
 | `packages/python` | PyPI `quanttide-course` | `0.1.0-alpha.1` | 未发布 | 版本基线 `0.1.0-alpha.1`，暂时不动；无 tag / Release / 发布工作流；无外部引用 |
 
 ## 跨语言契约
@@ -21,18 +21,18 @@
 - Go：契约测试通过
 - TypeScript / React：`npm test`、`npm run typecheck`、`npm run build` 通过
 - Python：`uv run pytest` 4 项通过
-- Dart：`dart test` 4 项通过
+- Dart：`dart test` 8 项通过
 
 ## 消费者引用
 
 - `quanttide-course`（npm）：`apps/qtcloud-course/src/lite`、`apps/qtclass/src/lite` 已用 `0.1.0`
 - `react-quanttide-course`（npm）：`apps/qtcloud-course/src/lite`、`apps/qtclass/src/lite` 已用 `0.1.0`（`LessonContentView` / `ContentGate`）
-- `quanttide_course`（pub.dev）：`apps/qtclass/src/studio` 已用 `^0.2.0-alpha.2`（课时内容页读 `/content` 的 `LessonContent / Scene / Criterion`）；`apps/qtcloud-course/src/studio` 未引入
+- `quanttide_course`（pub.dev）：`apps/qtclass/src/studio` 已用 `^0.2.0-beta.1`（课时内容页读 `/content` 的 `LessonContent / Scene / Criterion`）；`apps/qtcloud-course/src/studio` 未引入
 - `quanttide-course`（PyPI）：无引用
 
 ## 决策与待收口
 
-- **Dart**：不 retract 旧版，从 `0.2.0-alpha.2` 起按先例迭代（alpha → beta → rc → 正式）；API 参考 `docs/api-references/dart.md` 待接入验证后验收。线上稳定版仍为旧 `0.1.1`（Lecture/freezed）。
+- **Dart**：按先例从 `0.2.0-beta.1` 继续迭代（beta → rc → 正式）；API 参考 `docs/api-references/dart.md` 待接入验证后验收。线上稳定版仍为旧 `0.1.1`（Lecture/freezed）。
 - **qtcloud-course Studio**：其课时编辑模型仍是 Markdown 块模型（`LessonStep / NoteBlock / CopyBlock…`），与课程云 `LessonContent / Scene / Criterion` 尚未建立映射，暂不具备引入 Dart SDK 的条件。
 - **Python**：版本基线定为 `0.1.0-alpha.1`，暂时不动；后续推进时再处理 PyPI 发布与发布工作流。
 - `README.md` / `AGENTS.md` 引用的 `ROADMAP.md` 在仓库中不存在。
