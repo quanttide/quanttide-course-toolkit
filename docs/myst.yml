@@ -1,0 +1,17 @@
+version: 1
+project:
+  title: 量潮课程研发标准库
+  description: 课程领域共通代码标准库：课程云模型、清单取法、API 路由与客户端契约
+  toc:
+    - file: index.md
+    - title: API 参考
+      children:
+        - file: api-references/go.md
+        - file: api-references/typescript.md
+        - file: api-references/react.md
+        - file: api-references/dart.md
+        - file: api-references/rust.md
+site:
+  template: book-theme
+  options:
+    folders: true

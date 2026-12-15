@@ -18,6 +18,7 @@ quanttide-course-toolkit/
 ├── LICENSE
 ├── README.md
 ├── ROADMAP.md
+├── docs/         # MyST 文档站与 API 参考
 ├── packages/
 │   ├── go/         # Go SDK（已对齐 Lesson 体系）
 │   ├── python/     # Python SDK
