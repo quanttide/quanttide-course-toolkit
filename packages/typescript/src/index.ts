@@ -6,28 +6,13 @@ export type { CourseClientOptions } from './course/client.js'
 export {
   allCourses,
   getCourse,
-  getLesson,
   groupByLevel,
-  lessonSlug,
-  lessonsOf,
   loadCourseList,
   parseCourseList,
 } from './course/catalog.js'
+export { getLesson, lessonSlug, lessonsOf } from './lesson/catalog.js'
 export { LEVELS } from './course/models.js'
-export type {
-  Choice,
-  Course,
-  CourseId,
-  CourseKey,
-  CourseList,
-  Criterion,
-  CriterionId,
-  Fallback,
-  Lesson,
-  LessonDetail,
-  LessonId,
-  Level,
-  LevelGroup,
-  Scene,
-  Step,
-} from './course/models.js'
+export type { Course, CourseId, CourseKey, CourseList, Level, LevelGroup } from './course/models.js'
+export type { Lesson, LessonDetail, LessonId } from './lesson/models.js'
+export type { Choice, Fallback, Scene, Step } from './scene/models.js'
+export type { Criterion, CriterionId } from './criterion/models.js'

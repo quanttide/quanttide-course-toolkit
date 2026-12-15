@@ -40,6 +40,8 @@ const criteria = await client.fetchCriteria(lessonId);
 | 函数 | `allCourses`、`lessonsOf`、`groupByLevel`、`getCourse`、`getLesson`、`lessonSlug`、`loadCourseList`、`parseCourseList` |
 | 客户端 | `CourseClient`、`CourseClientOptions` |
 
+源码按实体分模块：`course/`（课程与清单）、`lesson/`（课时与课时详情）、`scene/`（场景与步骤/分支/救援）、`criterion/`（验收标准）；对外统一从包根导出。
+
 ## 开发
 
 ```bash
@@ -53,7 +55,7 @@ npm run build
 
 推送 `typescript/vX.Y.Z` tag 触发 `.github/workflows/release-typescript.yml`（质量门校验 tag ↔ `package.json` ↔ CHANGELOG，再发布）。
 
-当前版本 `0.1.0-rc.3`，待 `docs/api-references/typescript.md` 确认后发正式版。
+当前版本 `0.1.0-rc.4`，待 `docs/api-references/typescript.md` 确认后发正式版。
 
 ## 许可
 

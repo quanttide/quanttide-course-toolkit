@@ -1,6 +1,8 @@
 // 课程服务（provider）客户端：课时正文与验收标准是内容实体，事实源在课程服务。
 // 基址由使用方注入（站点与 API 可能不同源），本包不读构建期环境变量。
-import type { Criterion, LessonDetail, Scene } from './models.js'
+import type { Criterion } from '../criterion/models.js'
+import type { LessonDetail } from '../lesson/models.js'
+import type { Scene } from '../scene/models.js'
 
 export interface CourseClientOptions {
   /** 课程服务地址；默认同源空串 */

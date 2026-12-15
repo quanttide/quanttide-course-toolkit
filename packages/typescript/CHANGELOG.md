@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-rc.4] - 2026-12-15
+
+### Changed
+
+- 源码按课程云实体拆分模块：`course/`（Course 与课程清单）、`lesson/`（Lesson / LessonDetail 与课时清单取法）、`scene/`（Scene / Step / Choice / Fallback）、`criterion/`（Criterion），避免文档与模块结构给人「只有课程、没有课时」的印象
+- 公开导出不变，仍统一从包根导出；API 参考按实体重组并补典型流程
+
 ## [0.1.0-rc.3] - 2026-12-15
 
 ### Changed

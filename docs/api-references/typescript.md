@@ -1,6 +1,8 @@
 # TypeScript API 参考
 
-npm 包 `quanttide-course`，当前版本 `0.1.0-rc.3`（候选版，待确认）。入口 `dist/index.js`，类型 `dist/index.d.ts`。覆盖课程云 `Course → Lesson → Scene` 与验收标准 `Criterion` 的模型、课程清单取法与课程服务客户端。
+npm 包 `quanttide-course`，当前版本 `0.1.0-rc.4`（候选版，待确认）。入口 `dist/index.js`，类型 `dist/index.d.ts`。
+
+本包覆盖课程云的四个核心实体——课程 `Course`、课时 `Lesson` / `LessonDetail`、场景 `Scene`、验收标准 `Criterion`——以及课程清单取法与课程服务客户端。
 
 ```bash
 npm install quanttide-course
@@ -18,6 +20,26 @@ npm install quanttide-course
 | qtclass-provider | 课堂展示投影、示例、聚合 `/content` | 不在本包；qtclass 复用课程云类型与模型 |
 
 课堂课程/课时是课程云实体的展示投影，通过 `sourceCourseId` / `sourceLessonId` 回指课程云 ID；课程键为课程云 `Course.name`。
+
+## 模块布局
+
+实体按领域分模块，对外统一从包根导出：
+
+```
+src/
+├── index.ts             # 统一入口
+├── course/
+│   ├── models.ts        # Course、Level、LevelGroup、CourseList
+│   ├── catalog.ts       # 课程清单取法
+│   └── client.ts        # CourseClient（课程服务客户端）
+├── lesson/
+│   ├── models.ts        # Lesson、LessonDetail
+│   └── catalog.ts       # 课时清单取法
+├── scene/
+│   └── models.ts        # Scene、Step、Choice、Fallback
+└── criterion/
+    └── models.ts        # Criterion
+```
 
 ## 导出总览
 
@@ -42,6 +64,8 @@ npm install quanttide-course
 
 字段与仓库根 `tests/schemas/` 的契约体系一一对应。课程与课时的单一事实源是课程清单：`Lesson` 带 `courseId`，课时不在 `Course` 上序列化。
 
+### 课程
+
 ```ts
 type Level = '通识' | '学科' | '领域' | '职业'
 
@@ -53,6 +77,22 @@ interface Course {
   description: string
 }
 
+interface LevelGroup {
+  level: Level
+  courses: Course[]
+}
+
+interface CourseList {
+  courses: Course[]
+  lessons: Lesson[]
+}
+```
+
+### 课时
+
+`Lesson` 是清单里的课时条目，`LessonDetail` 是课程服务返回的课时详情，两者不是同一种读法。
+
+```ts
 interface Lesson {
   title: string
   id?: LessonId        // 结构化正文（走课程服务）才有；成品课件课时没有
@@ -60,6 +100,22 @@ interface Lesson {
   content: string      // 课件路径，相对课程仓 profile 目录
 }
 
+interface LessonDetail {
+  id: LessonId
+  courseId: CourseId
+  title: string
+  description?: string
+  sortOrder?: number
+  status?: string
+  method?: string
+  onFail?: string
+  criteria?: CriterionId[]   // 课时级验收标准 ID 引用
+}
+```
+
+### 场景
+
+```ts
 interface Fallback {
   title: string
   description: string
@@ -89,35 +145,17 @@ interface Scene {
   sortOrder?: number
   criteria?: CriterionId[]   // 引用 Criterion 实体 ID，不是文本摘要
 }
+```
 
+### 验收标准
+
+```ts
 interface Criterion {
   id: CriterionId
   lessonId: LessonId
   sceneId?: string           // 空表示课时级验收标准
   title: string
   description: string
-}
-
-interface LessonDetail {
-  id: LessonId
-  courseId: CourseId
-  title: string
-  description?: string
-  sortOrder?: number
-  status?: string
-  method?: string
-  onFail?: string
-  criteria?: CriterionId[]   // 课时级验收标准 ID 引用
-}
-
-interface LevelGroup {
-  level: Level
-  courses: Course[]
-}
-
-interface CourseList {
-  courses: Course[]
-  lessons: Lesson[]
 }
 ```
 
@@ -129,18 +167,27 @@ interface CourseList {
 
 ## 函数
 
+### 课程清单
+
 | 函数 | 签名 | 说明 |
 |------|------|------|
 | `allCourses` | `(list: CourseList) => Course[]` | 全部课程 |
-| `lessonsOf` | `(list: CourseList, course: Course) => Lesson[]` | 这门课的课时，按清单顺序 |
 | `groupByLevel` | `(list: CourseList) => LevelGroup[]` | 按 `LEVELS` 顺序分组，空段不出现在结果里 |
 | `getCourse` | `(list: CourseList, name: string) => Course \| undefined` | 按课程键找课程 |
-| `lessonSlug` | `(content: string) => string` | 课时落位：嵌套目录取课时目录名，平铺课件取文件名 |
-| `getLesson` | `(lessons: Lesson[], lessonSlugValue: string) => Lesson \| undefined` | 按路由里的课时 slug 找课时 |
 | `loadCourseList` | `(url?: string) => Promise<CourseList>` | 取课程清单并校验；默认取同源 `/courses.json` |
 | `parseCourseList` | `(data: unknown) => CourseList` | 校验两张表存在；缺表抛「课程清单格式不对」 |
 
+### 课时清单
+
+| 函数 | 签名 | 说明 |
+|------|------|------|
+| `lessonsOf` | `(list: CourseList, course: Course) => Lesson[]` | 这门课的课时，按清单顺序 |
+| `lessonSlug` | `(content: string) => string` | 课时落位：嵌套目录取课时目录名，平铺课件取文件名 |
+| `getLesson` | `(lessons: Lesson[], lessonSlugValue: string) => Lesson \| undefined` | 按路由里的课时 slug 找课时 |
+
 ## CourseClient
+
+课程服务客户端，按课时 ID 访问课时详情、场景与验收标准：
 
 ```ts
 interface CourseClientOptions {
@@ -165,6 +212,25 @@ class CourseClient {
 
 失败语义：非 2xx 抛 `Error('课程服务返回 <status>')`；网络错误由 `fetch` 原样抛出。
 
+## 典型流程
+
+```ts
+import { CourseClient, getCourse, getLesson, lessonsOf, loadCourseList } from 'quanttide-course'
+
+const list = await loadCourseList()
+const course = getCourse(list, 'production-internship')
+const lessons = course ? lessonsOf(list, course) : []
+const lesson = getLesson(lessons, 'lesson1-story')
+const client = new CourseClient({ baseUrl: 'https://api.quanttide.com/qtcloud-course' })
+const [detail, scenes, criteria] = lesson?.id
+  ? await Promise.all([
+      client.fetchLesson(lesson.id),
+      client.fetchScenes(lesson.id),
+      client.fetchCriteria(lesson.id),
+    ])
+  : []
+```
+
 ## 失败语义与空值约定
 
 - 可选字段缺失用 `undefined`（JSON 中省略），不用空字符串代替业务上的“没有”；`Scene.videoUrl` 即为可选示例。
@@ -173,6 +239,6 @@ class CourseClient {
 
 ## 版本与发布
 
-npm 版本不带 `v` 前缀；发布 tag 为 `typescript/vX.Y.Z`。版本节奏：从 `0.1.0-alpha.1` 起进入 qtcloud-course，问题按 alpha 递增；完成后升 `0.1.0-beta.1` 进入 qtclass 实施；通过后发 `0.1.0-rc.1`；正式版前审查修订为 `0.1.0-rc.2`；按领域边界修订为 `0.1.0-rc.3`；本参考文档确认后再发正式版。
+npm 版本不带 `v` 前缀；发布 tag 为 `typescript/vX.Y.Z`。版本节奏：从 `0.1.0-alpha.1` 起进入 qtcloud-course，问题按 alpha 递增；完成后升 `0.1.0-beta.1` 进入 qtclass 实施；通过后发 `0.1.0-rc.1`；正式版前审查修订为 `0.1.0-rc.2`；按领域边界修订为 `0.1.0-rc.3`；按实体拆分模块修订为 `0.1.0-rc.4`；本参考文档确认后再发正式版。
 
-当前 `0.1.0-rc.3`，本文件待确认后随正式版定稿。
+当前 `0.1.0-rc.4`，本文件待确认后随正式版定稿。
