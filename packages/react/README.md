@@ -28,6 +28,7 @@ import { ContentGate, Markdown } from "react-quanttide-course";
 |------|------|
 | `Markdown` | 极简 Markdown 渲染：标题、段落、列表、粗体、行内代码，不引第三方渲染器 |
 | `ContentGate` | 内容闸门：加载中 / 失败可重试 / 就绪三段式，装载与缓存由使用方注入 |
+| `LessonPlayer` | 课时播放器：按 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援与课时验收 |
 
 ## 开发
 

@@ -1,6 +1,6 @@
 {
   "name": "react-quanttide-course",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "description": "量潮课程领域的 React 绑定（课程云 Lite 与课堂 Lite 共用的展示组件）",
   "type": "module",
   "main": "./dist/index.js",
@@ -30,6 +30,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/quanttide/quanttide-course-toolkit.git"
+  },
+  "dependencies": {
+    "quanttide-course": "0.1.0"
   },
   "peerDependencies": {
     "react": ">=18"

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-alpha.3] - 2026-12-15
+
+### Added
+
+- `LessonPlayer`：从课程云 Lite 抽出的课时播放器，按定稿的课程云模型 `LessonContent / Scene / Criterion` 渲染分步正文、步骤、救援方案与课时验收
+- 依赖 `quanttide-course@0.1.0`，类型与课程云核心包同源
+
 ## [0.1.0-alpha.2] - 2026-12-15
 
 ### Fixed
