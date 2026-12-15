@@ -185,6 +185,11 @@ final criteria = (rawLesson['criteria'] as List<dynamic>)
     .toList();
 ```
 
+## 消费者接入
+
+- `apps/qtclass/src/studio`：`lib/services/course_content.dart` 用本包解析 qtclass provider `GET /content`（version 3）的 `lessons[].content / scenes / criteria`，课时内容页按 `LessonContent / Scene / Criterion` 渲染；`Course / Lesson` 目录仍用应用侧展示投影，不替换。
+- `apps/qtcloud-course/src/studio`：暂未接入——其课时编辑模型是 Markdown 块模型，与课程云 `Scene / Criterion` 的映射尚未确定。
+
 ## 版本与发布
 
 pub 版本不带 `v` 前缀；发布 tag 为 `dart/vX.Y.Z`。版本节奏与 TypeScript / React 先例一致：从 `0.2.0-alpha.1` 起迭代，遇到问题递增 alpha；完成后升 beta，通过后发 rc，验收后发正式版。
