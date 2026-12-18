@@ -7,7 +7,8 @@
     "title":       {"type": "string"},
     "name":        {"type": "string"},
     "level":       {"type": "string", "enum": ["通识", "学科", "领域", "职业"]},
-    "description": {"type": "string"}
+    "description": {"type": "string"},
+    "online":      {"type": "boolean"}
   },
-  "required": ["id", "title", "name", "level", "description"]
+  "required": ["id", "title", "name", "level", "description", "online"]
 }

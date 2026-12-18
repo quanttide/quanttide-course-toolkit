@@ -21,6 +21,8 @@ type Course struct {
 	Level string `json:"level"`
 	// Description 是课程介绍。
 	Description string `json:"description"`
+	// Online 是课堂货架上架开关：true 才下发到课堂。
+	Online bool `json:"online"`
 
 	// lessons 由装载时按 courseId 挂上来，不进 JSON：一份数据只活在一处。
 	lessons []Lesson
@@ -49,7 +51,15 @@ type Lesson struct {
 	CourseID string `json:"courseId"`
 	// Content 是课件路径，相对课程仓的 profile 目录。
 	Content string `json:"content"`
+	// Status 是课时上架开关：draft（默认，未上架）/ published（上架）。
+	Status string `json:"status,omitempty"`
 }
+
+// 课时上架状态取值。
+const (
+	LessonStatusDraft     = "draft"
+	LessonStatusPublished = "published"
+)
 
 // Levels 是四段的先后顺序：清单里只写每门课属于哪一段，页面按这个顺序铺开。
 var Levels = []string{"通识", "学科", "领域", "职业"}
@@ -78,7 +88,7 @@ type Scene struct {
 	LessonID  string    `json:"lessonId"`        // 所属课时
 	Title     string    `json:"title,omitempty"` // 场景标题
 	Slug      string    `json:"slug"`
-	VideoURL  string    `json:"videoUrl,omitempty"` // 本段视频地址（图文场景不填，不用空字符串）
+	VideoURL  string    `json:"videoUrl,omitempty"`  // 本段视频地址（图文场景不填，不用空字符串）
 	Body      string    `json:"body,omitempty"`      // 场景正文（Markdown；视频场景留空）
 	Steps     []Step    `json:"steps,omitempty"`     // 操作步骤列表
 	VerifyTip string    `json:"verifyTip,omitempty"` // 验证方式

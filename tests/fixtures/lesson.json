@@ -2,5 +2,6 @@
   "title": "创立故事",
   "id": "less-1",
   "courseId": "4fe77a2f-a43f-4a46-a336-62c082eca754",
-  "content": "prod/lesson1-story/index.html"
+  "content": "prod/lesson1-story/index.html",
+  "status": "published"
 }

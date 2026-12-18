@@ -3,5 +3,6 @@
   "title": "生产实习",
   "name": "prod",
   "level": "职业",
-  "description": "拿企业真实课题当毕业论文：四周合成一个 Phase，一周一类任务。"
+  "description": "拿企业真实课题当毕业论文：四周合成一个 Phase，一周一类任务。",
+  "online": true
 }

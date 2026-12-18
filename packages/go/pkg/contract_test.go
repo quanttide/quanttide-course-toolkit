@@ -41,8 +41,8 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	if err := json.Unmarshal(fixture(t, "course.json"), &c); err != nil {
 		t.Fatal(err)
 	}
-	hasFields(t, fixture(t, "course.json"), "id", "title", "name", "level", "description")
-	if c.Name != "prod" || c.Level != "职业" || c.Title != "生产实习" {
+	hasFields(t, fixture(t, "course.json"), "id", "title", "name", "level", "description", "online")
+	if c.Name != "prod" || c.Level != "职业" || c.Title != "生产实习" || !c.Online {
 		t.Fatalf("course = %+v", c)
 	}
 
@@ -50,8 +50,8 @@ func TestContract_Fixtures_Unmarshal(t *testing.T) {
 	if err := json.Unmarshal(fixture(t, "lesson.json"), &l); err != nil {
 		t.Fatal(err)
 	}
-	hasFields(t, fixture(t, "lesson.json"), "title", "courseId", "content")
-	if l.Title != "创立故事" || l.CourseID != c.ID {
+	hasFields(t, fixture(t, "lesson.json"), "title", "courseId", "content", "status")
+	if l.Title != "创立故事" || l.CourseID != c.ID || l.Status != course.LessonStatusPublished {
 		t.Fatalf("lesson = %+v", l)
 	}
 

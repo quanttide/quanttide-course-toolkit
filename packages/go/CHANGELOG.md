@@ -2,6 +2,10 @@
 
 ## 未发布
 
+### Added
+
+- `Course` 加 `online`（课程上架开关）、`Lesson` 加 `status`（课时上架状态：`draft` / `published`）及状态常量；与 qtcloud-course 服务端模型对齐
+
 ### Changed
 
 - `Scene.videoUrl` 改为可选（`omitempty`）：图文场景不填，不再用空字符串表示缺失；同步 Schema `required` 移除 `videoUrl`

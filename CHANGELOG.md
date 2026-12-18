@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Go 模型补上架开关：Course 加 `online`，Lesson 加 `status`（draft / published）；Schema、Fixture 与 Go 契约测试同步
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

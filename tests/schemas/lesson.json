@@ -6,7 +6,8 @@
     "title":    {"type": "string"},
     "id":       {"type": "string"},
     "courseId": {"type": "string"},
-    "content":  {"type": "string"}
+    "content":  {"type": "string"},
+    "status":   {"type": "string", "enum": ["draft", "published"]}
   },
   "required": ["title", "courseId", "content"]
 }
