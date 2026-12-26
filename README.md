@@ -12,7 +12,6 @@
 quanttide-course-toolkit/
 ├── AGENTS.md          # AI 开发指引
 ├── CHANGELOG.md       # 变更日志
-├── ROADMAP.md         # 路线图
 ├── docs/              # MyST 文档站（API 参考）
 ├── packages/
 │   ├── go/            # Go SDK

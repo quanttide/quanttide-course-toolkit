@@ -40,4 +40,4 @@
 - **qtcloud-course Studio**：已开始接入 Dart SDK（`index.json` 映射为 `LessonContent / Scene / Criterion` 做结构预览）；Markdown 块模型与 `index.json` / 课程云模型的双向同步尚未定。
 - **Python**：版本基线定为 `0.1.0-alpha.1`，暂时不动；后续推进时再处理 PyPI 发布与发布工作流。
 - **Rust**：已定稿 `0.1.0`（Lesson 体系）；`alpha.1` / `alpha.2` 留在 crates.io 历史版本。
-- `README.md` / `AGENTS.md` 引用的 `ROADMAP.md` 在仓库中不存在。
+- 规划正本在 provider plan：`GET /repos/quanttide-course-toolkit/scopes/go/versions/v0.2.0/plan` 与 `.../scopes/typescript/versions/v0.2.0/plan`（`Level` 退为 string、删除 `LEVELS` / `Levels` 硬编码；等课程云与课堂稳定后再写）。
